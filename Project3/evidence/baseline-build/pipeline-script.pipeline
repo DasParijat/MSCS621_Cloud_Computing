@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+    environment {
+        APP_ROOT = 'C:/Users/daspa/Documents/Marist/MaristGraduateSemesters/FALL26/CloudComputing/MSCS621_Cloud_Computing/Project3'
+    }
+    stages {
+        stage('Baseline tests') {
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+                    Set-Location $env:APP_ROOT
+                    docker build -f dockerfile --target build -t project3-tests .
+                    if ($LASTEXITCODE -ne 0) { throw 'Test image build failed' }
+                    docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/tests.txt"
+                    if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
+                    docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test -race ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/race.txt"
+                    if ($LASTEXITCODE -ne 0) { throw 'Race tests failed' }
+                '''
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: '*.txt', allowEmptyArchive: true
+        }
+    }
+}

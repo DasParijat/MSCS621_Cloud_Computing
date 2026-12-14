@@ -1,0 +1,5 @@
+ok  	go-mongo-docker	0.325s
+?   	go-mongo-docker/metrics/harness	[no test files]
+?   	go-mongo-docker/models	[no test files]
+ok  	go-mongo-docker/newsapi	0.286s
+ok  	go-mongo-docker/tests	0.080s
