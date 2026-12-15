@@ -1,0 +1,1 @@
+docker run --rm --env-file .env -e OLLAMA_BASE_URL=http://host.docker.internal:11434 -e OLLAMA_MODEL=qwen3:4b -e OLLAMA_TIMEOUT=180s -e LLM_CONCURRENCY=2 -e DATABASE_PATH=/app/data/news.db -e MONGO_URI= -v project3-news-data:/app/data project3-tests go run . -queries testdata/natural-language-queries.json

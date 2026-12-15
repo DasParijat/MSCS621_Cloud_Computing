@@ -1,0 +1,119 @@
+Started by user pdas
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Baseline tests)
+[Pipeline] powershell
+22:41:47  powershell.exe : #0 building with "desktop-linux" instance using docker driver
+22:41:47  At C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline@tmp\durable-2e819f25\powershellWrapper.ps1:3 char:1
+22:41:47  + & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
+22:41:47  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+22:41:47      + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+22:41:47      + FullyQualifiedErrorId : NativeCommandError
+22:41:47   
+22:41:47  
+22:41:47  #1 [internal] load build definition from dockerfile
+22:41:47  #1 transferring dockerfile: 1.11kB done
+22:41:47  #1 DONE 0.0s
+22:41:47  
+22:41:47  #2 [internal] load metadata for docker.io/library/golang:1.25-alpine
+22:41:47  #2 DONE 0.0s
+22:41:47  
+22:41:47  #3 [internal] load .dockerignore
+22:41:47  #3 transferring context: 140B done
+22:41:47  #3 DONE 0.0s
+22:41:47  
+22:41:47  #4 [build 1/9] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+22:41:47  #4 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.0s done
+22:41:47  #4 DONE 0.0s
+22:41:47  
+22:41:47  #5 [internal] load build context
+22:41:47  #5 transferring context: 160.81kB 0.0s done
+22:41:47  #5 DONE 0.0s
+22:41:47  
+22:41:47  #6 [build 2/9] RUN apk add --no-cache build-base ca-certificates upx
+22:41:47  #6 CACHED
+22:41:47  
+22:41:47  #7 [build 3/9] WORKDIR /app
+22:41:47  #7 CACHED
+22:41:47  
+22:41:47  #8 [build 4/9] COPY go.mod go.sum ./
+22:41:47  #8 CACHED
+22:41:47  
+22:41:47  #9 [build 5/9] RUN go mod download
+22:41:47  #9 CACHED
+22:41:47  
+22:41:47  #10 [build 6/9] COPY . .
+22:41:47  #10 DONE 0.1s
+22:41:47  
+22:41:47  #11 [build 7/9] RUN CGO_ENABLED=1 CGO_CFLAGS="-Oz -ffunction-sections -fdata-sections" go build -trimpath -tags "netgo osusergo sqlite_omit_load_extension" -ldflags='-s -w -linkmode external 
+22:41:47  -extldflags "-static -Wl,--gc-sections"' -o app .
+22:42:14  #11 DONE 26.7s
+22:42:14  
+22:42:14  #12 [build 8/9] RUN if [ "1" = "1" ]; then upx --best --lzma app && upx -t app; fi
+22:42:14  #12 0.347                        Ultimate Packer for eXecutables
+22:42:14  #12 0.347                           Copyright (C) 1996 - 2026
+22:42:17  #12 3.663 UPX 5.2.0       Markus Oberhumer, Laszlo Molnar & John Reiser    Jun 8th 2026
+22:42:17  #12 3.663 
+22:42:17  #12 3.663         File size         Ratio      Format      Name
+22:42:17  #12 3.663    --------------------   ------   -----------   -----------
+22:42:17  #12 3.663    7374024 ->   2479304   33.62%   linux/amd64   app
+22:42:17  #12 3.663 
+22:42:17  #12 3.663 Packed 1 file.
+22:42:17  #12 3.666                        Ultimate Packer for eXecutables
+22:42:17  #12 3.666                           Copyright (C) 1996 - 2026
+22:42:17  #12 3.667 UPX 5.2.0       Markus Oberhumer, Laszlo Molnar & John Reiser    Jun 8th 2026
+22:42:17  #12 3.667 
+22:42:17  #12 3.667 testing app [OK]
+22:42:17  #12 3.785 
+22:42:17  #12 3.785 Tested 1 file.
+22:42:17  #12 DONE 3.8s
+22:42:17  
+22:42:17  #13 [build 9/9] RUN mkdir -p /runtime/app /runtime/data /runtime/tmp && chmod 1777 /runtime/tmp
+22:42:17  #13 DONE 0.3s
+22:42:17  
+22:42:17  #14 exporting to image
+22:42:17  #14 exporting layers
+22:42:19  #14 exporting layers 1.8s done
+22:42:19  #14 exporting manifest sha256:3da96790fa7861beaea2af8ea5e032089f959389ec794f1de92dd362078f8345 0.0s done
+22:42:19  #14 exporting config sha256:54f4e1a73e6504782cfffcef29ae3cf783de5e893d21acb5d69c792937a6e09c 0.0s done
+22:42:19  #14 exporting attestation manifest sha256:80f70ad7a8ab609dbfd697cddb019f689f8bc3211ded1757f1858dcd5a577d97 0.0s done
+22:42:19  #14 exporting manifest list sha256:b284592e2c6e4f674971434b0b1b542db158d81a8bdaa77d8cb3dd8d4c1d1be4 0.0s done
+22:42:19  #14 naming to docker.io/library/project3-tests:latest done
+22:42:19  #14 unpacking to docker.io/library/project3-tests:latest
+22:42:19  #14 unpacking to docker.io/library/project3-tests:latest 0.4s done
+22:42:20  #14 DONE 2.3s
+22:42:20  
+22:42:20  View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/idcn3x9pwwur59httll6ox4s6
+22:43:16  ok  	go-mongo-docker	0.450s
+22:43:16  ?   	go-mongo-docker/metrics/harness	[no test files]
+22:43:16  ?   	go-mongo-docker/models	[no test files]
+22:43:16  ok  	go-mongo-docker/newsapi	0.267s
+22:43:16  ok  	go-mongo-docker/tests	0.089s
+22:44:37  ok  	go-mongo-docker	38.980s
+22:44:37  ?   	go-mongo-docker/metrics/harness	[no test files]
+22:44:37  ?   	go-mongo-docker/models	[no test files]
+22:44:37  ok  	go-mongo-docker/newsapi	2.349s
+22:44:37  ok  	go-mongo-docker/tests	1.103s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+22:44:37  Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

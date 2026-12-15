@@ -1,0 +1,2 @@
+1. (GPT-6.1 Sol) Create a step by step guide to set up Jenkins and Kubernetes for this Project.
+2. (GPT-6.1 Sol) Implement an interface for semantic CLI requests that extract validated search parameters, fetch and cache NewsAPI articles, and summarize retrieved excerpts with validated source URLs.

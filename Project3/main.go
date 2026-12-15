@@ -33,6 +33,8 @@ func runApp(args []string) error {
 	outputDir := fs.String("output", "", "folder to save article JSON documents")
 	cacheDir := fs.String("cache", ".newsapi-cache", "folder for cached queries")
 	batch := fs.String("batch", "", "JSON file containing searches with topic, days, articles, and optional country")
+	naturalQuery := fs.String("query", "", "natural language news request")
+	naturalQueries := fs.String("queries", "", "JSON file containing natural language requests")
 	apiTimeout := fs.Duration("api-timeout", 15*time.Second, "timeout for NewsAPI requests")
 	dbTimeout := fs.Duration("db-timeout", 10*time.Second, "timeout for database cache operations")
 	legacyTimeout := fs.Duration("mongo-timeout", 10*time.Second, "deprecated alias for db-timeout")
@@ -92,6 +94,15 @@ func runApp(args []string) error {
 	}
 
 	requests := []newsapi.Request{request}
+	naturalInput := false
+	fs.Visit(func(f *flag.Flag) {
+		if f.Name == "query" || f.Name == "queries" {
+			naturalInput = true
+		}
+	})
+	if naturalInput {
+		return runNaturalCLI(fs, *naturalQuery, *naturalQueries, *cacheDir, *outputDir, request)
+	}
 	if *batch != "" {
 		var err error
 		requests, err = readBatch(*batch, request)

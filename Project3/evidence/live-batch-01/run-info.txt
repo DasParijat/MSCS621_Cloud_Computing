@@ -1,0 +1,24 @@
+Run: live-batch-01
+Run date and start time: 10:56 PM (EST)
+Model tag: qwen3:4b.
+Model endpoint: http://host.docker.internal:11434.
+Model request timeout: 180 seconds.
+Maximum simultaneous model calls: 2.
+Input: testdata/natural-language-queries.json.
+Command: command.txt.
+Output: results.jsonl.
+SQLite cache: /app/data/news.db in Docker volume project3-news-data.
+
+Overall result: Partial success. Live extraction, NewsAPI retrieval, and summarization worked for request_001. The complete batch did not meet acceptance expectations.
+
+request_001: PASS. Extracted topic cloud computing, days 2, and articles 3. Returned three articles and a summary consistent with the supplied excerpts. All three summary source URLs match retrieved article URLs.
+
+request_002: PASS for extraction and empty-result handling. Extracted topic cybersecurity, days 1, and articles 2. NewsAPI returned no articles. Summarization was skipped and sources was null.
+
+request_003: FAIL. The request specified five articles, but extraction returned articles 3. The unsupported ranking term top should have produced a clarification question under the acceptance cases. Instead, clarification was empty and fetching proceeded. No articles were returned. The days value cannot be assessed without the run date.
+
+All three results reported from_api true and distinct request IDs. Output order was request_002, request_001, then request_003, which is compatible with concurrent processing but does not independently prove overlap. This run does not demonstrate cache reuse.
+
+Known gap: Type and range validation accepted parameters that contradicted the request. No error field reported the semantic extraction failure. The process exit status was not captured.
+
+Follow-up: Correct extraction and semantic validation, rerun the fixture, and save the new results separately. Record the run timestamp, model ID, Ollama version, and process exit status. Preserve this run as failure evidence.
