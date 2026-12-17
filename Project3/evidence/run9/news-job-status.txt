@@ -1,0 +1,64 @@
+Name:                     news-query
+Namespace:                project3
+Selector:                 batch.kubernetes.io/controller-uid=25116eaf-f3ed-4537-9b7a-71426e32465a
+Labels:                   app=news-query
+                          batch.kubernetes.io/controller-uid=25116eaf-f3ed-4537-9b7a-71426e32465a
+                          batch.kubernetes.io/job-name=news-query
+                          controller-uid=25116eaf-f3ed-4537-9b7a-71426e32465a
+                          job-name=news-query
+Annotations:              <none>
+Parallelism:              1
+Completions:              1
+Completion Mode:          NonIndexed
+Suspend:                  false
+Backoff Limit:            0
+Start Time:               Wed, 16 Dec 2026 23:55:33 -0500
+Active Deadline Seconds:  900s
+Pods Statuses:            0 Active (0 Ready) / 0 Succeeded / 1 Failed
+Pod Template:
+  Labels:  app=news-query
+           batch.kubernetes.io/controller-uid=25116eaf-f3ed-4537-9b7a-71426e32465a
+           batch.kubernetes.io/job-name=news-query
+           controller-uid=25116eaf-f3ed-4537-9b7a-71426e32465a
+           job-name=news-query
+  Containers:
+   news:
+    Image:      project3-news:build-9
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      -queries
+      /inputs/queries.json
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:     100m
+      memory:  128Mi
+    Environment:
+      NEWSAPI_API_KEY:  <set to the key 'NEWSAPI_API_KEY' in secret 'newsapi-secret'>  Optional: false
+      DATABASE_PATH:    /data/news.db
+      MONGO_URI:        
+      OLLAMA_BASE_URL:  http://ollama:11434
+      OLLAMA_MODEL:     qwen3:4b
+      OLLAMA_TIMEOUT:   180s
+      LLM_CONCURRENCY:  2
+    Mounts:
+      /data from data (rw)
+      /inputs from inputs (ro)
+  Volumes:
+   data:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  news-data
+    ReadOnly:   false
+   inputs:
+    Type:          ConfigMap (a volume populated by a ConfigMap)
+    Name:          news-inputs
+    Optional:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type     Reason                Age   From            Message
+  ----     ------                ----  ----            -------
+  Normal   SuccessfulCreate      15m   job-controller  Created pod: news-query-d2l87
+  Warning  BackoffLimitExceeded  12m   job-controller  Job has reached the specified backoff limit
