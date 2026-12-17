@@ -111,6 +111,8 @@ pipeline {
                         (Get-Content k8s/news-job.yaml -Raw).Replace('project3-news:dev', $imageTag) | Set-Content $manifestPath -Encoding UTF8
                         kubectl --context kind-project3 -n project3 delete job news-query --ignore-not-found --wait=true
                         if ($LASTEXITCODE -ne 0) { throw 'Previous Job removal failed' }
+                        kubectl --context kind-project3 apply --dry-run=server -f $manifestPath
+                        if ($LASTEXITCODE -ne 0) { throw 'Rendered manifest validation failed' }
                         try {
                             kubectl --context kind-project3 apply -f $manifestPath
                             if ($LASTEXITCODE -ne 0) { throw 'News Job apply failed' }
