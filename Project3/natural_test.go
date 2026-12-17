@@ -38,6 +38,63 @@ func TestNaturalInput(t *testing.T) {
 	}
 }
 
+func TestExplicitSearchConstraints(t *testing.T) {
+	for _, test := range []struct {
+		query string
+		days  int
+		count int
+		valid bool
+	}{
+		{"Find five renewable energy stories from the past seven days.", 7, 5, true},
+		{"Find five renewable energy stories from the past seven days.", 7, 3, false},
+		{"Find 5 renewable energy stories from the past 7 days.", 7, 3, false},
+		{"Find twenty-five renewable energy articles from the last two days.", 2, 25, true},
+		{"Show two cybersecurity stories from today.", 2, 2, false},
+		{"Find five renewable energy stories this week.", 3, 5, true},
+		{"Find five renewable energy stories this week.", 1, 5, false},
+		{"Find two articles from the past one week.", 7, 2, true},
+	} {
+		now := time.Date(2026, 12, 16, 12, 0, 0, 0, time.UTC)
+		err := validateExplicitSearch(test.query, now, searchParameters{Topic: "news", Days: test.days, Articles: test.count})
+		if (err == nil) != test.valid {
+			t.Errorf("%s: days %d, count %d: %v", test.query, test.days, test.count, err)
+		}
+	}
+	for _, day := range []int{14, 20} {
+		now := time.Date(2026, 12, day, 12, 0, 0, 0, time.UTC)
+		err := validateExplicitSearch("Find five stories this week.", now, searchParameters{Days: day - 13, Articles: 5})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func TestExtractionRejectsContradictionsBeforeFetching(t *testing.T) {
+	modelCalls := 0
+	client := testModel(t, func(w http.ResponseWriter, r *http.Request) {
+		modelCalls++
+		modelReply(w, `{"topic":"renewable energy","days":7,"articles":3}`)
+	})
+	old := fetchArticles
+	t.Cleanup(func() { fetchArticles = old })
+	fetchArticles = func(string, newsapi.Request) ([]newsapi.Article, bool, error) {
+		t.Error("invalid extraction reached NewsAPI")
+		return nil, false, nil
+	}
+	for _, query := range []string{"Find five renewable energy stories from the past seven days.", "What are the top five renewable energy stories this week?"} {
+		result := <-processNatural(context.Background(), []string{query}, client, newsapi.Request{}, "")
+		if result.Error == "" {
+			t.Errorf("accepted %s", query)
+		}
+		if strings.Contains(query, "top") && result.Search.Clarification == "" {
+			t.Error("unsupported ranking did not ask for clarification")
+		}
+	}
+	if modelCalls != 1 {
+		t.Fatalf("ranking should be rejected before calling model: calls %d", modelCalls)
+	}
+}
+
 func testModel(t *testing.T, handler http.HandlerFunc) *modelClient {
 	t.Helper()
 	server := httptest.NewServer(handler)
@@ -162,7 +219,7 @@ func TestNaturalWorkersOverlapAndRetainFailures(t *testing.T) {
 }
 
 func TestSummaryGrounding(t *testing.T) {
-	for _, source := range []string{"https://news.example/story", "https://invented.example/story"} {
+	for _, source := range []string{"article_001", "article_999", "https://invented.example/story"} {
 		client := testModel(t, func(w http.ResponseWriter, r *http.Request) {
 			var body struct {
 				Messages []struct {
@@ -173,10 +230,13 @@ func TestSummaryGrounding(t *testing.T) {
 			if !strings.Contains(body.Messages[1].Content, "Retrieved title") || strings.Contains(body.Messages[1].Content, "private-key") {
 				t.Error("missing retrieved records or leaked API key")
 			}
-			modelReply(w, fmt.Sprintf(`{"summary":"A short excerpt summary.","sources":[%q]}`, source))
+			modelReply(w, fmt.Sprintf(`{"summary":"A short excerpt summary.","source_ids":[%q]}`, source))
 		})
-		_, _, err := client.summarize(context.Background(), "summarize", []newsapi.Article{{Title: "Retrieved title", URL: "https://news.example/story"}})
-		if (err == nil) != (source == "https://news.example/story") {
+		_, urls, err := client.summarize(context.Background(), "summarize", []newsapi.Article{{Title: "Retrieved title", URL: "https://news.example/story?original=1&value=%2F"}})
+		if source == "article_001" && (len(urls) != 1 || urls[0] != "https://news.example/story?original=1&value=%2F") {
+			t.Errorf("original URL was changed: %v", urls)
+		}
+		if (err == nil) != (source == "article_001") {
 			t.Errorf("source %s: %v", source, err)
 		}
 	}
@@ -255,7 +315,7 @@ func TestNaturalPipelineUsesSQLiteAndHandlesFailures(t *testing.T) {
 					w.WriteHeader(503)
 					return
 				}
-				modelReply(w, `{"summary":"A short excerpt summary.","sources":["https://news.example/story"]}`)
+				modelReply(w, `{"summary":"A short excerpt summary.","source_ids":["article_001"]}`)
 			})
 			defaults := newsapi.Request{APIKey: "private-key", HTTPClient: &http.Client{Transport: newsTransport{target}}}
 			query := []string{"Find three cloud computing articles from the past two days."}

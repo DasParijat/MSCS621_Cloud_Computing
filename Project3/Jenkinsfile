@@ -13,6 +13,7 @@ pipeline {
                 dir('Project3') {
                     powershell '''
                         $ErrorActionPreference = 'Stop'
+                        & ./scripts/wait-news-job-test.ps1
                         foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml', 'live-tool-versions.txt', 'model-identity.txt')) {
                             $artifactPath = Join-Path $env:WORKSPACE $artifactName
                             if (Test-Path -LiteralPath $artifactPath) { Remove-Item -LiteralPath $artifactPath }
@@ -113,8 +114,8 @@ pipeline {
                         try {
                             kubectl --context kind-project3 apply -f $manifestPath
                             if ($LASTEXITCODE -ne 0) { throw 'News Job apply failed' }
-                            kubectl --context kind-project3 -n project3 wait --for=condition=complete job/news-query --timeout=900s
-                            if ($LASTEXITCODE -ne 0) { throw 'News Job failed or did not complete in time, inspect news-job-log.txt and news-job-status.txt' }
+                            . ./scripts/wait-news-job.ps1
+                            Wait-NewsJob -TimeoutSeconds 900
                         }
                         finally {
                             $ErrorActionPreference = 'Continue'
