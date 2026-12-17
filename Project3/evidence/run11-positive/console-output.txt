@@ -1,0 +1,857 @@
+Started by user pdas
+
+Obtained Project3/Jenkinsfile from git https://github.com/DasParijat/MSCS621_Cloud_Computing.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins
+ in C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: git.exe
+No credentials specified
+ > git.exe rev-parse --resolve-git-dir C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline\.git # timeout=10
+Fetching changes from the remote Git repository
+ > git.exe config remote.origin.url https://github.com/DasParijat/MSCS621_Cloud_Computing.git # timeout=10
+Fetching upstream changes from https://github.com/DasParijat/MSCS621_Cloud_Computing.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.56.0.windows.1'
+ > git.exe fetch --tags --force --progress -- https://github.com/DasParijat/MSCS621_Cloud_Computing.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision d0e4f532dd608c62197aa0a040657a26d30be1e6 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f d0e4f532dd608c62197aa0a040657a26d30be1e6 # timeout=10
+Commit message: "Added succesful negative smoke test, updated query to soon test positive smoke test"
+ > git.exe rev-list --no-walk 62a0fb3fdecf009365dd884a9cff5f6a5c2e39c2 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Baseline tests)
+[Pipeline] dir
+10:03:11  Running in C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline\Project3
+[Pipeline] {
+[Pipeline] powershell
+10:03:13  Job wait regression tests passed.
+10:03:13  d0e4f532dd608c62197aa0a040657a26d30be1e6
+10:03:13  git version 2.56.0.windows.1
+10:03:13  openjdk 21.0.13.1 2026-11-17 LTS
+10:03:13  OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+10:03:13  OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+10:03:13  Client:
+10:03:13   Version:           29.6.2
+10:03:13   API version:       1.55
+10:03:13   Go version:        go1.26.5
+10:03:13   Git commit:        dfc4efb
+10:03:13   Built:             Thu Jul 16 16:14:59 2026
+10:03:13   OS/Arch:           windows/amd64
+10:03:13   Context:           desktop-linux
+10:03:13  
+10:03:13  Server: Docker Desktop 4.85.0 (235549)
+10:03:13   Engine:
+10:03:13    Version:          29.6.2
+10:03:13    API version:      1.55 (minimum version 1.40)
+10:03:13    Go version:       go1.26.5
+10:03:13    Git commit:       3d80467
+10:03:13    Built:            Thu Jul 16 16:12:20 2026
+10:03:13    OS/Arch:          linux/amd64
+10:03:13    Experimental:     false
+10:03:13   containerd:
+10:03:13    Version:          v2.2.5
+10:03:13    GitCommit:        e53c7c1516c3b2bff98eb76f1f4117477e6f4e66
+10:03:13   runc:
+10:03:13    Version:          1.3.6
+10:03:13    GitCommit:        v1.3.6-0-g491b69ba
+10:03:13   docker-init:
+10:03:13    Version:          0.19.0
+10:03:13    GitCommit:        de40ad0
+
+10:03:15  powershell.exe : #0 building with "desktop-linux" instance using docker driver
+10:03:15  At C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline\Project3@tmp\durable-09948f2d\powershellWrapper.ps1:3 char:1
+10:03:15  + & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
+10:03:15  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+10:03:15      + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+10:03:15      + FullyQualifiedErrorId : NativeCommandError
+10:03:15   
+10:03:15  
+10:03:15  #1 [internal] load build definition from dockerfile
+10:03:15  #1 transferring dockerfile: 1.11kB 0.0s done
+10:03:15  #1 DONE 0.0s
+10:03:15  
+10:03:15  #2 [internal] load metadata for docker.io/library/golang:1.25-alpine
+10:03:15  #2 DONE 0.1s
+10:03:15  
+10:03:15  #3 [internal] load .dockerignore
+10:03:15  #3 transferring context: 140B 0.0s done
+10:03:15  #3 DONE 0.0s
+10:03:15  
+10:03:15  #4 [internal] load build context
+10:03:15  #4 DONE 0.0s
+10:03:15  
+10:03:15  #5 [build 1/9] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+10:03:15  #5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+10:03:15  #5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.0s done
+10:03:15  #5 DONE 0.0s
+10:03:15  
+10:03:15  #4 [internal] load build context
+10:03:15  #4 transferring context: 54.99kB 0.0s done
+10:03:15  #4 DONE 0.0s
+10:03:15  
+10:03:15  #6 [build 2/9] RUN apk add --no-cache build-base ca-certificates upx
+10:03:15  #6 CACHED
+10:03:15  
+10:03:15  #7 [build 3/9] WORKDIR /app
+10:03:15  #7 CACHED
+10:03:15  
+10:03:15  #8 [build 4/9] COPY go.mod go.sum ./
+10:03:15  #8 CACHED
+10:03:15  
+10:03:15  #9 [build 5/9] RUN go mod download
+10:03:15  #9 CACHED
+10:03:15  
+10:03:15  #10 [build 6/9] COPY . .
+10:03:15  #10 DONE 0.1s
+10:03:15  
+10:03:15  #11 [build 7/9] RUN CGO_ENABLED=1 CGO_CFLAGS="-Oz -ffunction-sections -fdata-sections" go build -trimpath -tags "netgo osusergo sqlite_omit_load_extension" -ldflags='-s -w -linkmode external 
+10:03:15  -extldflags "-static -Wl,--gc-sections"' -o app .
+
+10:03:42  #11 DONE 26.7s
+10:03:42  
+10:03:42  #12 [build 8/9] RUN if [ "1" = "1" ]; then upx --best --lzma app && upx -t app; fi
+10:03:42  #12 0.234                        Ultimate Packer for eXecutables
+10:03:42  #12 0.234                           Copyright (C) 1996 - 2026
+
+10:03:46  #12 4.510 UPX 5.2.0       Markus Oberhumer, Laszlo Molnar & John Reiser    Jun 8th 2026
+10:03:46  #12 4.510 
+10:03:46  #12 4.510         File size         Ratio      Format      Name
+10:03:46  #12 4.510    --------------------   ------   -----------   -----------
+10:03:46  #12 4.510    7639944 ->   2558060   33.48%   linux/amd64   app
+10:03:46  #12 4.510 
+10:03:46  #12 4.510 Packed 1 file.
+10:03:46  #12 4.514                        Ultimate Packer for eXecutables
+10:03:46  #12 4.514                           Copyright (C) 1996 - 2026
+10:03:46  #12 4.515 UPX 5.2.0       Markus Oberhumer, Laszlo Molnar & John Reiser    Jun 8th 2026
+10:03:46  #12 4.515 
+10:03:46  #12 4.515 testing app [OK]
+10:03:47  #12 4.641 
+10:03:47  #12 4.641 Tested 1 file.
+10:03:47  #12 DONE 4.7s
+10:03:47  
+10:03:47  #13 [build 9/9] RUN mkdir -p /runtime/app /runtime/data /runtime/tmp && chmod 1777 /runtime/tmp
+10:03:47  #13 DONE 0.3s
+
+10:03:47  
+10:03:47  #14 exporting to image
+10:03:47  #14 exporting layers
+
+10:03:49  #14 exporting layers 1.9s done
+10:03:49  #14 exporting manifest sha256:b9df7bd24d62ea04f54c64086abe223be215666073e7a43049fb0fa0884ff460 0.0s done
+10:03:49  #14 exporting config sha256:1deebeda56caccdc996cd1ba0f3680544a784ff30d1d1b2f90217d56d9d44262 0.0s done
+10:03:49  #14 exporting attestation manifest sha256:5a22b9836fb752220b33f625479ea52a079297c4e66c2da59976b5d8b398d024 0.0s done
+10:03:49  #14 exporting manifest list sha256:57c04044482dddab348b477bf1b71d0684b584ab44b07be09ea2800174253dff 0.0s done
+10:03:49  #14 naming to docker.io/library/project3-tests:latest done
+10:03:49  #14 unpacking to docker.io/library/project3-tests:latest
+
+10:03:49  #14 unpacking to docker.io/library/project3-tests:latest 0.4s done
+10:03:49  #14 DONE 2.4s
+10:03:49  
+10:03:49  View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zqm55sprd3bgzvfqcler50lcq
+10:03:50  go version go1.25.14 linux/amd64
+
+10:04:36  === RUN   TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate
+10:04:36  
+10:04:36  Search 1: alpha
+10:04:36  Fetched 1 of 1 requested article(s)
+10:04:36  Results: News API
+10:04:36  
+10:04:36  1. alpha
+10:04:36  
+10:04:36  Saved article documents to /tmp/TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate708136844/001/output/search_001
+10:04:36  
+10:04:36  Search 2: beta
+10:04:36  Fetched 1 of 2 requested article(s)
+10:04:36  Results: News API
+10:04:36  Only 1 of 2 requested article(s) were available.
+10:04:36  
+10:04:36  1. beta
+10:04:36  
+10:04:36  Saved article documents to /tmp/TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate708136844/001/output/search_002
+10:04:36  --- PASS: TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate (0.00s)
+10:04:36  === RUN   TestBatchRejectsInvalidInputBeforeFetching
+10:04:36  --- PASS: TestBatchRejectsInvalidInputBeforeFetching (0.00s)
+10:04:36  === RUN   TestInvalidBatchFixture
+10:04:36  --- PASS: TestInvalidBatchFixture (0.00s)
+10:04:36  === RUN   TestCLIRejectsInvalidInputBeforeFetching
+10:04:36  --- PASS: TestCLIRejectsInvalidInputBeforeFetching (0.00s)
+10:04:36  === RUN   TestCLIValidInputReachesFetcher
+10:04:36  Fetched 0 of 3 requested article(s)
+10:04:36  Results: cache
+10:04:36  Only 0 of 3 requested article(s) were available.
+10:04:36  No articles returned for this query.
+10:04:36  --- PASS: TestCLIValidInputReachesFetcher (0.00s)
+10:04:36  === RUN   TestBatchReportsFailureAndPreservesSuccessfulOutput
+10:04:36  
+10:04:36  Search 1: ok
+10:04:36  Fetched 1 of 1 requested article(s)
+10:04:36  Results: cache
+10:04:36  
+10:04:36  1. ok
+10:04:36  
+10:04:36  Saved article documents to /tmp/TestBatchReportsFailureAndPreservesSuccessfulOutput1688516719/001/search_001
+10:04:36  --- PASS: TestBatchReportsFailureAndPreservesSuccessfulOutput (0.00s)
+10:04:36  === RUN   TestPrintArticlesIncludesAvailableFieldsAndShortage
+10:04:36  --- PASS: TestPrintArticlesIncludesAvailableFieldsAndShortage (0.00s)
+10:04:36  === RUN   TestPrintArticlesGoldenOutput
+10:04:36  === RUN   TestPrintArticlesGoldenOutput/cache-hit.txt
+10:04:36  === RUN   TestPrintArticlesGoldenOutput/cache-miss.txt
+10:04:36  --- PASS: TestPrintArticlesGoldenOutput (0.00s)
+10:04:36      --- PASS: TestPrintArticlesGoldenOutput/cache-hit.txt (0.00s)
+10:04:36      --- PASS: TestPrintArticlesGoldenOutput/cache-miss.txt (0.00s)
+10:04:36  === RUN   TestDatabaseTimeoutConfiguration
+10:04:36  === RUN   TestDatabaseTimeoutConfiguration/default
+10:04:36  Fetched 0 of 1 requested article(s)
+10:04:36  Results: cache
+10:04:36  Only 0 of 1 requested article(s) were available.
+10:04:36  No articles returned for this query.
+10:04:36  === RUN   TestDatabaseTimeoutConfiguration/legacy_flag
+10:04:36  Fetched 0 of 1 requested article(s)
+10:04:36  Results: cache
+10:04:36  Only 0 of 1 requested article(s) were available.
+10:04:36  No articles returned for this query.
+10:04:36  === RUN   TestDatabaseTimeoutConfiguration/new_flag_wins
+10:04:36  Fetched 0 of 1 requested article(s)
+10:04:36  Results: cache
+10:04:36  Only 0 of 1 requested article(s) were available.
+10:04:36  No articles returned for this query.
+10:04:36  === RUN   TestDatabaseTimeoutConfiguration/new_environment_wins
+10:04:36  Fetched 0 of 1 requested article(s)
+10:04:36  Results: cache
+10:04:36  Only 0 of 1 requested article(s) were available.
+10:04:36  No articles returned for this query.
+10:04:36  === RUN   TestDatabaseTimeoutConfiguration/legacy_environment
+10:04:36  Fetched 0 of 1 requested article(s)
+10:04:36  Results: cache
+10:04:36  Only 0 of 1 requested article(s) were available.
+10:04:36  No articles returned for this query.
+10:04:36  --- PASS: TestDatabaseTimeoutConfiguration (0.00s)
+10:04:36      --- PASS: TestDatabaseTimeoutConfiguration/default (0.00s)
+10:04:36      --- PASS: TestDatabaseTimeoutConfiguration/legacy_flag (0.00s)
+10:04:36      --- PASS: TestDatabaseTimeoutConfiguration/new_flag_wins (0.00s)
+10:04:36      --- PASS: TestDatabaseTimeoutConfiguration/new_environment_wins (0.00s)
+10:04:36      --- PASS: TestDatabaseTimeoutConfiguration/legacy_environment (0.00s)
+10:04:36  === RUN   TestNaturalInput
+10:04:36  --- PASS: TestNaturalInput (0.00s)
+10:04:36  === RUN   TestExplicitSearchConstraints
+10:04:36  --- PASS: TestExplicitSearchConstraints (0.00s)
+10:04:36  === RUN   TestExtractionRejectsContradictionsBeforeFetching
+10:04:36  --- PASS: TestExtractionRejectsContradictionsBeforeFetching (0.00s)
+10:04:36  === RUN   TestExtractionValidation
+10:04:36  === RUN   TestExtractionValidation/{"topic":"cloud_computing","days":2,"articles":3,"clarification":""}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"","days":2,"articles":3}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":0,"articles":3}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":31,"articles":3}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":101}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":0}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":[]}
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":1,"extra":true}
+10:04:36  === RUN   TestExtractionValidation/not_json
+10:04:36  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":1}_{}
+10:04:36  === RUN   TestExtractionValidation/{"clarification":"Which_ranking?"}
+10:04:36  --- PASS: TestExtractionValidation (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"cloud_computing","days":2,"articles":3,"clarification":""} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"","days":2,"articles":3} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":0,"articles":3} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":31,"articles":3} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":101} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":0} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":[]} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":1,"extra":true} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/not_json (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":1}_{} (0.00s)
+10:04:36      --- PASS: TestExtractionValidation/{"clarification":"Which_ranking?"} (0.00s)
+10:04:36  === RUN   TestModelTransportFailures
+10:04:36  === RUN   TestModelTransportFailures/unavailable
+10:04:36  === RUN   TestModelTransportFailures/rate_limit
+10:04:36  === RUN   TestModelTransportFailures/invalid_envelope
+10:04:36  === RUN   TestModelTransportFailures/oversize
+10:04:36  === RUN   TestModelTransportFailures/canceled
+10:04:36  --- PASS: TestModelTransportFailures (0.00s)
+10:04:36      --- PASS: TestModelTransportFailures/unavailable (0.00s)
+10:04:36      --- PASS: TestModelTransportFailures/rate_limit (0.00s)
+10:04:36      --- PASS: TestModelTransportFailures/invalid_envelope (0.00s)
+10:04:36      --- PASS: TestModelTransportFailures/oversize (0.00s)
+10:04:36      --- PASS: TestModelTransportFailures/canceled (0.00s)
+10:04:36  === RUN   TestNaturalWorkersOverlapAndRetainFailures
+10:04:36  --- PASS: TestNaturalWorkersOverlapAndRetainFailures (0.00s)
+10:04:36  === RUN   TestSummaryGrounding
+10:04:36  --- PASS: TestSummaryGrounding (0.00s)
+10:04:36  === RUN   TestModelDeadlineAndConfiguration
+10:04:36  === RUN   TestModelDeadlineAndConfiguration/OLLAMA_BASE_URL
+10:04:36  === RUN   TestModelDeadlineAndConfiguration/OLLAMA_TIMEOUT
+10:04:36  === RUN   TestModelDeadlineAndConfiguration/LLM_CONCURRENCY
+10:04:36  --- PASS: TestModelDeadlineAndConfiguration (0.02s)
+10:04:36      --- PASS: TestModelDeadlineAndConfiguration/OLLAMA_BASE_URL (0.00s)
+10:04:36      --- PASS: TestModelDeadlineAndConfiguration/OLLAMA_TIMEOUT (0.00s)
+10:04:36      --- PASS: TestModelDeadlineAndConfiguration/LLM_CONCURRENCY (0.00s)
+10:04:36  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures
+10:04:36  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/success
+10:04:36  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/empty
+10:04:36  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/rate_limit
+10:04:36  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/summary_failure
+10:04:36  --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures (0.08s)
+10:04:36      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/success (0.03s)
+10:04:36      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/empty (0.02s)
+10:04:36      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/rate_limit (0.01s)
+10:04:36      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/summary_failure (0.02s)
+10:04:36  === RUN   TestNaturalCLIFailureReturnsErrorAndSavesSuccessfulRequests
+10:04:36  {"id":"request_001","query":"ok","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":null,"from_api":false,"sources":null}
+10:04:36  {"id":"request_002","query":"bad","search":{"topic":"","days":0,"articles":0,"clarification":""},"articles":null,"from_api":false,"sources":null,"error":"Ollama returned HTTP 404"}
+10:04:36  {"id":"request_003","query":"ok again","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":null,"from_api":false,"sources":null}
+10:04:36  --- PASS: TestNaturalCLIFailureReturnsErrorAndSavesSuccessfulRequests (0.00s)
+10:04:36  === RUN   TestCLIRejectsInvalidDays
+10:04:36  --- PASS: TestCLIRejectsInvalidDays (0.33s)
+10:04:36  PASS
+10:04:36  ok  	go-mongo-docker	0.453s
+10:04:36  ?   	go-mongo-docker/metrics/harness	[no test files]
+10:04:36  ?   	go-mongo-docker/models	[no test files]
+10:04:36  === RUN   TestCacheMissFixture
+10:04:36  --- PASS: TestCacheMissFixture (0.00s)
+10:04:36  === RUN   TestCacheHitFixture
+10:04:36  --- PASS: TestCacheHitFixture (0.00s)
+10:04:36  === RUN   TestIndependentCacheMissesOverlap
+10:04:36  --- PASS: TestIndependentCacheMissesOverlap (0.00s)
+10:04:36  === RUN   TestConcurrentLimitsRemainIndependent
+10:04:36  === RUN   TestConcurrentLimitsRemainIndependent/[5_20]
+10:04:36  === RUN   TestConcurrentLimitsRemainIndependent/[20_5]
+10:04:36  --- PASS: TestConcurrentLimitsRemainIndependent (0.00s)
+10:04:36      --- PASS: TestConcurrentLimitsRemainIndependent/[5_20] (0.00s)
+10:04:36      --- PASS: TestConcurrentLimitsRemainIndependent/[20_5] (0.00s)
+10:04:36  === RUN   TestShortAndEmptySearchesAreCachedAndRefreshed
+10:04:36  === RUN   TestShortAndEmptySearchesAreCachedAndRefreshed/0
+10:04:36  === RUN   TestShortAndEmptySearchesAreCachedAndRefreshed/3
+10:04:36  --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed (0.00s)
+10:04:36      --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed/0 (0.00s)
+10:04:36      --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed/3 (0.00s)
+10:04:36  === RUN   TestFailedFetchCanBeRetried
+10:04:36  --- PASS: TestFailedFetchCanBeRetried (0.00s)
+10:04:36  === RUN   TestCacheDateWindowIncludesTodayAndPreviousDay
+10:04:36  === RUN   TestCacheDateWindowIncludesTodayAndPreviousDay/days_1
+10:04:36  === RUN   TestCacheDateWindowIncludesTodayAndPreviousDay/days_2
+10:04:36  --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay (0.00s)
+10:04:36      --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay/days_1 (0.00s)
+10:04:36      --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay/days_2 (0.00s)
+10:04:36  === RUN   TestMergeArticlesDeduplicatesByURLAndContent
+10:04:36  --- PASS: TestMergeArticlesDeduplicatesByURLAndContent (0.00s)
+10:04:36  === RUN   TestFetchCachedArticlesDeduplicatesAndAppliesResultLimit
+10:04:36  --- PASS: TestFetchCachedArticlesDeduplicatesAndAppliesResultLimit (0.00s)
+10:04:36  === RUN   TestExpandedLimitFetchesAdditionalPages
+10:04:36  --- PASS: TestExpandedLimitFetchesAdditionalPages (0.00s)
+10:04:36  === RUN   TestRepeatedUpstreamPageStopsWithError
+10:04:36  --- PASS: TestRepeatedUpstreamPageStopsWithError (0.00s)
+10:04:36  === RUN   TestSQLitePersistenceIsolationAndRollback
+10:04:36  --- PASS: TestSQLitePersistenceIsolationAndRollback (0.04s)
+10:04:36  === RUN   TestSQLiteBusyDeadlineAndSchemaVersion
+10:04:36  --- PASS: TestSQLiteBusyDeadlineAndSchemaVersion (0.14s)
+10:04:36  === RUN   TestSQLiteContentKeyTimestampNormalization
+10:04:36  --- PASS: TestSQLiteContentKeyTimestampNormalization (0.00s)
+10:04:36  === RUN   TestSQLiteProcesses
+10:04:36  PASS
+10:04:36  PASS
+10:04:36  PASS
+10:04:36  PASS
+10:04:36  PASS
+10:04:36  PASS
+10:04:36  --- PASS: TestSQLiteProcesses (0.08s)
+10:04:36  === RUN   TestLegacyMongoConfiguration
+10:04:36  --- PASS: TestLegacyMongoConfiguration (0.00s)
+10:04:36  === RUN   TestLoadEnvFileReadsValues
+10:04:36  --- PASS: TestLoadEnvFileReadsValues (0.00s)
+10:04:36  === RUN   TestFetchArticlesRequiresAPIKey
+10:04:36  --- PASS: TestFetchArticlesRequiresAPIKey (0.00s)
+10:04:36  === RUN   TestFetchArticlesParsesResponseAndOptionalFields
+10:04:36  --- PASS: TestFetchArticlesParsesResponseAndOptionalFields (0.00s)
+10:04:36  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors
+10:04:36  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/API_error_response
+10:04:36  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/HTTP_error_without_API_message
+10:04:36  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/malformed_JSON
+10:04:36  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/unexpected_API_status
+10:04:36  --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors (0.00s)
+10:04:36      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/API_error_response (0.00s)
+10:04:36      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/HTTP_error_without_API_message (0.00s)
+10:04:36      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/malformed_JSON (0.00s)
+10:04:36      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/unexpected_API_status (0.00s)
+10:04:36  === RUN   TestSaveArticlesWritesJSONFiles
+10:04:36  --- PASS: TestSaveArticlesWritesJSONFiles (0.00s)
+10:04:36  === RUN   TestFetchCachedArticlesCoalescesConcurrentMisses
+10:04:36  --- PASS: TestFetchCachedArticlesCoalescesConcurrentMisses (0.00s)
+10:04:36  === RUN   TestFetchCachedArticlesReportsAPIThenCache
+10:04:36  --- PASS: TestFetchCachedArticlesReportsAPIThenCache (0.00s)
+10:04:36  === RUN   TestFetchCachedArticlesKeepsDifferentDateWindowsSeparate
+10:04:36  --- PASS: TestFetchCachedArticlesKeepsDifferentDateWindowsSeparate (0.00s)
+10:04:36  === RUN   TestProcessCachedRequestsAcceptsBatchRequests
+10:04:36  --- PASS: TestProcessCachedRequestsAcceptsBatchRequests (0.00s)
+10:04:36  === RUN   TestProcessRequestsReturnsResultsAndErrors
+10:04:36  --- PASS: TestProcessRequestsReturnsResultsAndErrors (0.00s)
+10:04:36  === RUN   TestConcurrentRequestsFixture
+10:04:36  --- PASS: TestConcurrentRequestsFixture (0.00s)
+10:04:36  === RUN   TestNormalizeRequestTimeoutsAppliesDefaults
+10:04:36  --- PASS: TestNormalizeRequestTimeoutsAppliesDefaults (0.00s)
+10:04:36  === RUN   TestFormatTimeoutErrorIsUserFriendly
+10:04:36  --- PASS: TestFormatTimeoutErrorIsUserFriendly (0.00s)
+10:04:36  PASS
+10:04:36  ok  	go-mongo-docker/newsapi	0.274s
+10:04:36  === RUN   TestSQLiteBackedApplicationFlow
+10:04:36  --- PASS: TestSQLiteBackedApplicationFlow (0.09s)
+10:04:36  PASS
+10:04:36  ok  	go-mongo-docker/tests	0.096s
+
+10:05:58  === RUN   TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate
+10:05:58  
+10:05:58  Search 1: alpha
+10:05:58  Fetched 1 of 1 requested article(s)
+10:05:58  Results: News API
+10:05:58  
+10:05:58  1. alpha
+10:05:58  
+10:05:58  Saved article documents to /tmp/TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate3275407621/001/output/search_001
+10:05:58  
+10:05:58  Search 2: beta
+10:05:58  Fetched 1 of 2 requested article(s)
+10:05:58  Results: News API
+10:05:58  Only 1 of 2 requested article(s) were available.
+10:05:58  
+10:05:58  1. beta
+10:05:58  
+10:05:58  Saved article documents to /tmp/TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate3275407621/001/output/search_002
+10:05:58  --- PASS: TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate (0.00s)
+10:05:58  === RUN   TestBatchRejectsInvalidInputBeforeFetching
+10:05:58  --- PASS: TestBatchRejectsInvalidInputBeforeFetching (0.00s)
+10:05:58  === RUN   TestInvalidBatchFixture
+10:05:58  --- PASS: TestInvalidBatchFixture (0.00s)
+10:05:58  === RUN   TestCLIRejectsInvalidInputBeforeFetching
+10:05:58  --- PASS: TestCLIRejectsInvalidInputBeforeFetching (0.00s)
+10:05:58  === RUN   TestCLIValidInputReachesFetcher
+10:05:58  Fetched 0 of 3 requested article(s)
+10:05:58  Results: cache
+10:05:58  Only 0 of 3 requested article(s) were available.
+10:05:58  No articles returned for this query.
+10:05:58  --- PASS: TestCLIValidInputReachesFetcher (0.00s)
+10:05:58  === RUN   TestBatchReportsFailureAndPreservesSuccessfulOutput
+10:05:58  
+10:05:58  Search 1: ok
+10:05:58  Fetched 1 of 1 requested article(s)
+10:05:58  Results: cache
+10:05:58  
+10:05:58  1. ok
+10:05:58  
+10:05:58  Saved article documents to /tmp/TestBatchReportsFailureAndPreservesSuccessfulOutput710518864/001/search_001
+10:05:58  --- PASS: TestBatchReportsFailureAndPreservesSuccessfulOutput (0.00s)
+10:05:58  === RUN   TestPrintArticlesIncludesAvailableFieldsAndShortage
+10:05:58  --- PASS: TestPrintArticlesIncludesAvailableFieldsAndShortage (0.00s)
+10:05:58  === RUN   TestPrintArticlesGoldenOutput
+10:05:58  === RUN   TestPrintArticlesGoldenOutput/cache-hit.txt
+10:05:58  === RUN   TestPrintArticlesGoldenOutput/cache-miss.txt
+10:05:58  --- PASS: TestPrintArticlesGoldenOutput (0.00s)
+10:05:58      --- PASS: TestPrintArticlesGoldenOutput/cache-hit.txt (0.00s)
+10:05:58      --- PASS: TestPrintArticlesGoldenOutput/cache-miss.txt (0.00s)
+10:05:58  === RUN   TestDatabaseTimeoutConfiguration
+10:05:58  === RUN   TestDatabaseTimeoutConfiguration/default
+10:05:58  Fetched 0 of 1 requested article(s)
+10:05:58  Results: cache
+10:05:58  Only 0 of 1 requested article(s) were available.
+10:05:58  No articles returned for this query.
+10:05:58  === RUN   TestDatabaseTimeoutConfiguration/legacy_flag
+10:05:58  Fetched 0 of 1 requested article(s)
+10:05:58  Results: cache
+10:05:58  Only 0 of 1 requested article(s) were available.
+10:05:58  No articles returned for this query.
+10:05:58  === RUN   TestDatabaseTimeoutConfiguration/new_flag_wins
+10:05:58  Fetched 0 of 1 requested article(s)
+10:05:58  Results: cache
+10:05:58  Only 0 of 1 requested article(s) were available.
+10:05:58  No articles returned for this query.
+10:05:58  === RUN   TestDatabaseTimeoutConfiguration/new_environment_wins
+10:05:58  Fetched 0 of 1 requested article(s)
+10:05:58  Results: cache
+10:05:58  Only 0 of 1 requested article(s) were available.
+10:05:58  No articles returned for this query.
+10:05:58  === RUN   TestDatabaseTimeoutConfiguration/legacy_environment
+10:05:58  Fetched 0 of 1 requested article(s)
+10:05:58  Results: cache
+10:05:58  Only 0 of 1 requested article(s) were available.
+10:05:58  No articles returned for this query.
+10:05:58  --- PASS: TestDatabaseTimeoutConfiguration (0.00s)
+10:05:58      --- PASS: TestDatabaseTimeoutConfiguration/default (0.00s)
+10:05:58      --- PASS: TestDatabaseTimeoutConfiguration/legacy_flag (0.00s)
+10:05:58      --- PASS: TestDatabaseTimeoutConfiguration/new_flag_wins (0.00s)
+10:05:58      --- PASS: TestDatabaseTimeoutConfiguration/new_environment_wins (0.00s)
+10:05:58      --- PASS: TestDatabaseTimeoutConfiguration/legacy_environment (0.00s)
+10:05:58  === RUN   TestNaturalInput
+10:05:58  --- PASS: TestNaturalInput (0.00s)
+10:05:58  === RUN   TestExplicitSearchConstraints
+10:05:58  --- PASS: TestExplicitSearchConstraints (0.01s)
+10:05:58  === RUN   TestExtractionRejectsContradictionsBeforeFetching
+10:05:58  --- PASS: TestExtractionRejectsContradictionsBeforeFetching (0.00s)
+10:05:58  === RUN   TestExtractionValidation
+10:05:58  === RUN   TestExtractionValidation/{"topic":"cloud_computing","days":2,"articles":3,"clarification":""}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"","days":2,"articles":3}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":0,"articles":3}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":31,"articles":3}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":101}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":0}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":[]}
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":1,"extra":true}
+10:05:58  === RUN   TestExtractionValidation/not_json
+10:05:58  === RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":1}_{}
+10:05:58  === RUN   TestExtractionValidation/{"clarification":"Which_ranking?"}
+10:05:58  --- PASS: TestExtractionValidation (0.01s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"cloud_computing","days":2,"articles":3,"clarification":""} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"","days":2,"articles":3} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":0,"articles":3} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":31,"articles":3} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":101} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":0} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":[]} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":1,"extra":true} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/not_json (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":1}_{} (0.00s)
+10:05:58      --- PASS: TestExtractionValidation/{"clarification":"Which_ranking?"} (0.00s)
+10:05:58  === RUN   TestModelTransportFailures
+10:05:58  === RUN   TestModelTransportFailures/unavailable
+10:05:58  === RUN   TestModelTransportFailures/rate_limit
+10:05:58  === RUN   TestModelTransportFailures/invalid_envelope
+10:05:58  === RUN   TestModelTransportFailures/oversize
+10:05:58  === RUN   TestModelTransportFailures/canceled
+10:05:58  --- PASS: TestModelTransportFailures (0.02s)
+10:05:58      --- PASS: TestModelTransportFailures/unavailable (0.00s)
+10:05:58      --- PASS: TestModelTransportFailures/rate_limit (0.00s)
+10:05:58      --- PASS: TestModelTransportFailures/invalid_envelope (0.00s)
+10:05:58      --- PASS: TestModelTransportFailures/oversize (0.02s)
+10:05:58      --- PASS: TestModelTransportFailures/canceled (0.00s)
+10:05:58  === RUN   TestNaturalWorkersOverlapAndRetainFailures
+10:05:58  --- PASS: TestNaturalWorkersOverlapAndRetainFailures (0.00s)
+10:05:58  === RUN   TestSummaryGrounding
+10:05:58  --- PASS: TestSummaryGrounding (0.00s)
+10:05:58  === RUN   TestModelDeadlineAndConfiguration
+10:05:58  === RUN   TestModelDeadlineAndConfiguration/OLLAMA_BASE_URL
+10:05:58  === RUN   TestModelDeadlineAndConfiguration/OLLAMA_TIMEOUT
+10:05:58  === RUN   TestModelDeadlineAndConfiguration/LLM_CONCURRENCY
+10:05:58  --- PASS: TestModelDeadlineAndConfiguration (0.02s)
+10:05:58      --- PASS: TestModelDeadlineAndConfiguration/OLLAMA_BASE_URL (0.00s)
+10:05:58      --- PASS: TestModelDeadlineAndConfiguration/OLLAMA_TIMEOUT (0.00s)
+10:05:58      --- PASS: TestModelDeadlineAndConfiguration/LLM_CONCURRENCY (0.00s)
+10:05:58  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures
+10:05:58  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/success
+10:05:58  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/empty
+10:05:58  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/rate_limit
+10:05:58  === RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/summary_failure
+10:05:58  --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures (0.07s)
+10:05:58      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/success (0.03s)
+10:05:58      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/empty (0.02s)
+10:05:58      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/rate_limit (0.01s)
+10:05:58      --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/summary_failure (0.01s)
+10:05:58  === RUN   TestNaturalCLIFailureReturnsErrorAndSavesSuccessfulRequests
+10:05:58  {"id":"request_001","query":"ok","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":null,"from_api":false,"sources":null}
+10:05:58  {"id":"request_002","query":"bad","search":{"topic":"","days":0,"articles":0,"clarification":""},"articles":null,"from_api":false,"sources":null,"error":"Ollama returned HTTP 404"}
+10:05:58  {"id":"request_003","query":"ok again","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":null,"from_api":false,"sources":null}
+10:05:58  --- PASS: TestNaturalCLIFailureReturnsErrorAndSavesSuccessfulRequests (0.00s)
+10:05:58  === RUN   TestCLIRejectsInvalidDays
+10:05:58  --- PASS: TestCLIRejectsInvalidDays (39.38s)
+10:05:58  PASS
+10:05:58  ok  	go-mongo-docker	40.550s
+10:05:58  ?   	go-mongo-docker/metrics/harness	[no test files]
+10:05:58  ?   	go-mongo-docker/models	[no test files]
+10:05:58  === RUN   TestCacheMissFixture
+10:05:58  --- PASS: TestCacheMissFixture (0.00s)
+10:05:58  === RUN   TestCacheHitFixture
+10:05:58  --- PASS: TestCacheHitFixture (0.00s)
+10:05:58  === RUN   TestIndependentCacheMissesOverlap
+10:05:58  --- PASS: TestIndependentCacheMissesOverlap (0.00s)
+10:05:58  === RUN   TestConcurrentLimitsRemainIndependent
+10:05:58  === RUN   TestConcurrentLimitsRemainIndependent/[5_20]
+10:05:58  === RUN   TestConcurrentLimitsRemainIndependent/[20_5]
+10:05:58  --- PASS: TestConcurrentLimitsRemainIndependent (0.00s)
+10:05:58      --- PASS: TestConcurrentLimitsRemainIndependent/[5_20] (0.00s)
+10:05:58      --- PASS: TestConcurrentLimitsRemainIndependent/[20_5] (0.00s)
+10:05:58  === RUN   TestShortAndEmptySearchesAreCachedAndRefreshed
+10:05:58  === RUN   TestShortAndEmptySearchesAreCachedAndRefreshed/0
+10:05:58  === RUN   TestShortAndEmptySearchesAreCachedAndRefreshed/3
+10:05:58  --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed (0.00s)
+10:05:58      --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed/0 (0.00s)
+10:05:58      --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed/3 (0.00s)
+10:05:58  === RUN   TestFailedFetchCanBeRetried
+10:05:58  --- PASS: TestFailedFetchCanBeRetried (0.00s)
+10:05:58  === RUN   TestCacheDateWindowIncludesTodayAndPreviousDay
+10:05:58  === RUN   TestCacheDateWindowIncludesTodayAndPreviousDay/days_1
+10:05:58  === RUN   TestCacheDateWindowIncludesTodayAndPreviousDay/days_2
+10:05:58  --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay (0.00s)
+10:05:58      --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay/days_1 (0.00s)
+10:05:58      --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay/days_2 (0.00s)
+10:05:58  === RUN   TestMergeArticlesDeduplicatesByURLAndContent
+10:05:58  --- PASS: TestMergeArticlesDeduplicatesByURLAndContent (0.00s)
+10:05:58  === RUN   TestFetchCachedArticlesDeduplicatesAndAppliesResultLimit
+10:05:58  --- PASS: TestFetchCachedArticlesDeduplicatesAndAppliesResultLimit (0.00s)
+10:05:58  === RUN   TestExpandedLimitFetchesAdditionalPages
+10:05:58  --- PASS: TestExpandedLimitFetchesAdditionalPages (0.01s)
+10:05:58  === RUN   TestRepeatedUpstreamPageStopsWithError
+10:05:58  --- PASS: TestRepeatedUpstreamPageStopsWithError (0.00s)
+10:05:58  === RUN   TestSQLitePersistenceIsolationAndRollback
+10:05:58  --- PASS: TestSQLitePersistenceIsolationAndRollback (0.03s)
+10:05:58  === RUN   TestSQLiteBusyDeadlineAndSchemaVersion
+10:05:58  --- PASS: TestSQLiteBusyDeadlineAndSchemaVersion (0.16s)
+10:05:58  === RUN   TestSQLiteContentKeyTimestampNormalization
+10:05:58  --- PASS: TestSQLiteContentKeyTimestampNormalization (0.00s)
+10:05:58  === RUN   TestSQLiteProcesses
+10:05:58  PASS
+10:05:58  PASS
+10:05:58  PASS
+10:05:58  PASS
+10:05:58  PASS
+10:05:58  PASS
+10:05:58  --- PASS: TestSQLiteProcesses (1.12s)
+10:05:58  === RUN   TestLegacyMongoConfiguration
+10:05:58  --- PASS: TestLegacyMongoConfiguration (0.00s)
+10:05:58  === RUN   TestLoadEnvFileReadsValues
+10:05:58  --- PASS: TestLoadEnvFileReadsValues (0.00s)
+10:05:58  === RUN   TestFetchArticlesRequiresAPIKey
+10:05:58  --- PASS: TestFetchArticlesRequiresAPIKey (0.00s)
+10:05:58  === RUN   TestFetchArticlesParsesResponseAndOptionalFields
+10:05:58  --- PASS: TestFetchArticlesParsesResponseAndOptionalFields (0.00s)
+10:05:58  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors
+10:05:58  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/API_error_response
+10:05:58  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/HTTP_error_without_API_message
+10:05:58  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/malformed_JSON
+10:05:58  === RUN   TestFetchArticlesReportsAPIAndDecodeErrors/unexpected_API_status
+10:05:58  --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors (0.00s)
+10:05:58      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/API_error_response (0.00s)
+10:05:58      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/HTTP_error_without_API_message (0.00s)
+10:05:58      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/malformed_JSON (0.00s)
+10:05:58      --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/unexpected_API_status (0.00s)
+10:05:58  === RUN   TestSaveArticlesWritesJSONFiles
+10:05:58  --- PASS: TestSaveArticlesWritesJSONFiles (0.00s)
+10:05:58  === RUN   TestFetchCachedArticlesCoalescesConcurrentMisses
+10:05:58  --- PASS: TestFetchCachedArticlesCoalescesConcurrentMisses (0.00s)
+10:05:58  === RUN   TestFetchCachedArticlesReportsAPIThenCache
+10:05:58  --- PASS: TestFetchCachedArticlesReportsAPIThenCache (0.00s)
+10:05:58  === RUN   TestFetchCachedArticlesKeepsDifferentDateWindowsSeparate
+10:05:58  --- PASS: TestFetchCachedArticlesKeepsDifferentDateWindowsSeparate (0.00s)
+10:05:58  === RUN   TestProcessCachedRequestsAcceptsBatchRequests
+10:05:58  --- PASS: TestProcessCachedRequestsAcceptsBatchRequests (0.00s)
+10:05:58  === RUN   TestProcessRequestsReturnsResultsAndErrors
+10:05:58  --- PASS: TestProcessRequestsReturnsResultsAndErrors (0.00s)
+10:05:58  === RUN   TestConcurrentRequestsFixture
+10:05:58  --- PASS: TestConcurrentRequestsFixture (0.00s)
+10:05:58  === RUN   TestNormalizeRequestTimeoutsAppliesDefaults
+10:05:58  --- PASS: TestNormalizeRequestTimeoutsAppliesDefaults (0.00s)
+10:05:58  === RUN   TestFormatTimeoutErrorIsUserFriendly
+10:05:58  --- PASS: TestFormatTimeoutErrorIsUserFriendly (0.00s)
+10:05:58  PASS
+10:05:58  ok  	go-mongo-docker/newsapi	2.352s
+10:05:58  === RUN   TestSQLiteBackedApplicationFlow
+10:05:58  --- PASS: TestSQLiteBackedApplicationFlow (0.09s)
+10:05:58  PASS
+10:05:58  ok  	go-mongo-docker/tests	1.097s
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Check deployment access)
+[Pipeline] powershell
+
+10:05:59  dasnovo-7i\daspa
+10:06:00  linux
+
+10:06:00  NAME                     STATUS   ROLES           AGE     VERSION
+10:06:00  project3-control-plane   Ready    control-plane   2d10h   v1.37.0
+10:06:00  NAME             TYPE     DATA   AGE
+10:06:00  newsapi-secret   Opaque   1      2d10h
+10:06:00  kind v0.33.0 go1.26.7 windows/amd64
+10:06:00  {
+10:06:00    "clientVersion": {
+10:06:00      "major": "1",
+10:06:00      "minor": "37",
+10:06:00      "gitVersion": "v1.37.0",
+10:06:00      "gitCommit": "f54c212e3a2f75d674b717a9b29052b20b60aefc",
+10:06:00      "gitTreeState": "clean",
+10:06:00      "buildDate": "2026-08-26T10:48:06Z",
+10:06:00      "goVersion": "go1.26.6",
+10:06:00      "compiler": "gc",
+10:06:00      "platform": "windows/amd64"
+10:06:00    },
+10:06:00    "kustomizeVersion": "v5.8.1",
+10:06:00    "serverVersion": {
+10:06:00      "major": "1",
+10:06:00      "minor": "37",
+10:06:00      "emulationMajor": "1",
+10:06:00      "emulationMinor": "37",
+10:06:00      "minCompatibilityMajor": "1",
+10:06:00      "minCompatibilityMinor": "36",
+10:06:00      "gitVersion": "v1.37.0",
+10:06:00      "gitCommit": "f54c212e3a2f75d674b717a9b29052b20b60aefc",
+10:06:00      "gitTreeState": "clean",
+10:06:00      "buildDate": "2026-08-26T10:44:25Z",
+10:06:00      "goVersion": "go1.26.6",
+10:06:00      "compiler": "gc",
+10:06:00      "platform": "linux/amd64"
+10:06:00    }
+10:06:00  }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Kubernetes smoke test (live Ollama and NewsAPI))
+[Pipeline] timeout
+10:06:00  Timeout set to expire in 20 min
+[Pipeline] {
+[Pipeline] dir
+10:06:00  Running in C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline\Project3
+[Pipeline] {
+[Pipeline] powershell
+
+10:06:02  deployment "ollama" successfully rolled out
+10:06:02  ollama version is 0.40.22
+10:06:02  NAME        ID              SIZE      MODIFIED     
+10:06:02  qwen3:4b    359d7dd4bcda    2.5 GB    26 hours ago    
+
+10:06:03    Model
+10:06:03      architecture        qwen3          
+10:06:03      parameters          4.0B           
+10:06:03      context length      262144         
+10:06:03      embedding length    2560           
+10:06:03      quantization        Q4_K_M         
+10:06:03      template source     go_template    
+10:06:03  
+10:06:03    Capabilities
+10:06:03      completion     
+10:06:03      tools          
+10:06:03      thinking       
+10:06:03          levels     true    
+10:06:03          default    true    
+10:06:03  
+10:06:03    Parameters
+10:06:03      top_p             0.95              
+10:06:03      repeat_penalty    1                 
+10:06:03      stop              "<|im_start|>"    
+10:06:03      stop              "<|im_end|>"      
+10:06:03      temperature       0.6               
+10:06:03      top_k             20                
+10:06:03  
+10:06:03    License
+10:06:03      Apache License               
+10:06:03      Version 2.0, January 2004    
+10:06:03      ...                          
+10:06:03  
+10:06:04  powershell.exe : #0 building with "desktop-linux" instance using docker driver
+10:06:04  At C:\Users\daspa\AppData\Local\JenkinsProject3\workspace\project3-baseline\Project3@tmp\durable-8b89b8c7\powershellWrapper.ps1:3 char:1
+10:06:04  + & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
+10:06:04  + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+10:06:04      + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+10:06:04      + FullyQualifiedErrorId : NativeCommandError
+10:06:04   
+10:06:04  
+10:06:04  #1 [internal] load build definition from dockerfile
+10:06:04  #1 transferring dockerfile: 1.11kB done
+10:06:04  #1 DONE 0.0s
+10:06:04  
+10:06:04  #2 [internal] load metadata for docker.io/library/golang:1.25-alpine
+10:06:04  #2 DONE 0.0s
+10:06:04  
+10:06:04  #3 [internal] load .dockerignore
+10:06:04  #3 transferring context: 140B done
+10:06:04  #3 DONE 0.0s
+10:06:04  
+10:06:04  #4 [internal] load build context
+10:06:04  #4 DONE 0.0s
+10:06:04  
+10:06:04  #5 [build 1/9] FROM docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+10:06:04  #5 resolve docker.io/library/golang:1.25-alpine@sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59 0.0s done
+10:06:04  #5 DONE 0.0s
+10:06:04  
+10:06:04  #4 [internal] load build context
+10:06:04  #4 transferring context: 4.27kB 0.0s done
+10:06:04  #4 DONE 0.0s
+10:06:04  
+10:06:04  #6 [build 8/9] RUN if [ "1" = "1" ]; then upx --best --lzma app && upx -t app; fi
+10:06:04  #6 CACHED
+10:06:04  
+10:06:04  #7 [build 2/9] RUN apk add --no-cache build-base ca-certificates upx
+10:06:04  #7 CACHED
+10:06:04  
+10:06:04  #8 [build 5/9] RUN go mod download
+10:06:04  #8 CACHED
+10:06:04  
+10:06:04  #9 [build 7/9] RUN CGO_ENABLED=1 CGO_CFLAGS="-Oz -ffunction-sections -fdata-sections" go build -trimpath -tags "netgo osusergo sqlite_omit_load_extension" -ldflags='-s -w -linkmode external 
+10:06:04  -extldflags "-static -Wl,--gc-sections"' -o app .
+10:06:04  #9 CACHED
+10:06:04  
+10:06:04  #10 [build 3/9] WORKDIR /app
+10:06:04  #10 CACHED
+10:06:04  
+10:06:04  #11 [build 4/9] COPY go.mod go.sum ./
+10:06:04  #11 CACHED
+10:06:04  
+10:06:04  #12 [build 6/9] COPY . .
+10:06:04  #12 CACHED
+10:06:04  
+10:06:04  #13 [build 9/9] RUN mkdir -p /runtime/app /runtime/data /runtime/tmp && chmod 1777 /runtime/tmp
+10:06:04  #13 CACHED
+
+10:06:04  
+10:06:04  #14 [stage-1 1/4] COPY --from=build /runtime/ /
+10:06:04  #14 CACHED
+10:06:04  
+10:06:04  #15 [stage-1 2/4] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+10:06:04  #15 CACHED
+10:06:04  
+10:06:04  #16 [stage-1 3/4] WORKDIR /app
+10:06:04  #16 CACHED
+10:06:04  
+10:06:04  #17 [stage-1 4/4] COPY --from=build /app/app ./app
+10:06:04  #17 CACHED
+10:06:05  
+10:06:05  #18 exporting to image
+10:06:05  #18 exporting layers done
+10:06:05  #18 exporting manifest sha256:08134eba55f2039e95b4808f1d3815dd30454860eedf2fe8e36bf768c9b036f8 done
+10:06:05  #18 exporting config sha256:e9155c93e3af35b0c3b145f3a938892e1929dcbdc7c6ed781df094b0f42ec3f2 done
+10:06:05  #18 exporting attestation manifest sha256:bcd09a43a69065a4d184539f1b2676e5927a5c3c4a4bbf521e372c332c896113 0.0s done
+10:06:05  #18 exporting manifest list sha256:20bd3c0af502b83ea2190d13e6bbfd7f81ed4d0b2ec018682a7a55ed67044dc9 0.0s done
+10:06:05  #18 naming to docker.io/library/project3-news:build-11 done
+10:06:05  #18 unpacking to docker.io/library/project3-news:build-11 done
+10:06:05  #18 DONE 0.1s
+10:06:05  
+10:06:05  View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/k4w40n91172jjoee0ubhsd5n2
+
+10:06:05  Image: "project3-news:build-11" with ID "sha256:20bd3c0af502b83ea2190d13e6bbfd7f81ed4d0b2ec018682a7a55ed67044dc9" not yet present on node "project3-control-plane", loading...
+
+10:06:07  configmap/news-inputs configured
+10:06:07  job.batch "news-query" deleted from project3 namespace
+10:06:07  persistentvolumeclaim/news-data unchanged
+10:06:07  job.batch/news-query created
+
+10:10:44  {"id":"request_002","query":"Show me two cybersecurity stories from today.","search":{"topic":"cybersecurity","days":1,"articles":2,"clarification":""},"articles":[],"from_api":true,"sources":null}
+10:10:44  {"id":"request_001","query":"Find three cloud computing articles from the past two days.","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":[{"title":"British AI firm Macrocosmos trains 30B-parameter model using only off-peak GPU capacity","author":"Kyt Dotson","description":"European decentralized artificial intelligence research lab Macrocosmos Ltd. announced today that it collaborated with AI cloud company Verda Cloud Oy on a pilot to train a 30-billion-parameter AI model using only Verda’s idle off-peak capacity. Verda is a ne…","url":"https://siliconangle.com/2026/12/16/british-ai-firm-macrocosmos-trains-30b-parameter-model-using-only-off-peak-gpu-capacity/","source":{"name":"SiliconANGLE News"},"publishedAt":"2026-12-16T15:00:25Z"},{"title":"The fineprint for India in Nvidia episode","author":"Sandeep Yadav","description":"Trade in chips has been tightened with a few countries on watch. India should be careful","url":"https://www.thehindubusinessline.com/opinion/the-fineprint-for-india-in-nvidia-episode/article71823709.ece","source":{"name":"BusinessLine"},"publishedAt":"2026-12-16T14:56:52Z"},{"title":"Colocation a Milano, WINDTRE BUSINESS quintuplica la capacit� nei data center presso Vaultica","description":"Dopo la migrazione iniziale, l'operatore ha ampliato gli spazi a Milano per sostenere l'offerta cloud, security e data protection rivolta alle aziende. L'architettura integra moduli scalabili, un nodo di rete ridondato su tre percorsi e un PUE sotto la media …","url":"https://edge9.hwupgrade.it/news/data/colocation-a-milano-windtre-business-quintuplica-la-capacita-nei-data-center-presso-vaultica_163592.html","source":{"name":"Hwupgrade.it"},"publishedAt":"2026-12-16T14:41:02Z"}],"from_api":true,"summary":"Macrocosmos Ltd. collaborated with Verda Cloud Oy to train a 30-billion-parameter AI model using only Verda’s idle off-peak GPU capacity. India is advised to be cautious due to tightened chip trade restrictions following the Nvidia episode. WINDTRE BUSINESS expanded its data center capacity in Milan by 500% to support cloud, security, and data protection services for businesses.","sources":["https://siliconangle.com/2026/12/16/british-ai-firm-macrocosmos-trains-30b-parameter-model-using-only-off-peak-gpu-capacity/","https://www.thehindubusinessline.com/opinion/the-fineprint-for-india-in-nvidia-episode/article71823709.ece","https://edge9.hwupgrade.it/news/data/colocation-a-milano-windtre-business-quintuplica-la-capacita-nei-data-center-presso-vaultica_163592.html"]}
+10:10:44  {"id":"request_003","query":"Compare the themes in five renewable energy stories from the past seven days.","search":{"topic":"renewable energy","days":7,"articles":5,"clarification":""},"articles":[{"title":"A Global Partnership That Can Work","author":"Pierre Leturcq","description":"In the year since the European Union and South Africa signed a clean trade and investment partnership, the two countries have begun to discuss how to reduce emissions in traded goods. If they can translate cooperation into investment, this new instrument may …","url":"https://www.project-syndicate.org/commentary/eu-should-expand-clean-trade-investment-partnership-beyond-south-africa-by-pierre-leturcq-and-mahendra-shunmoogam-2026-12","source":{"name":"Project Syndicate"},"publishedAt":"2026-12-16T15:03:06Z"},{"title":"New York’s Vaunted Energy Transition, Fading Away","author":"Guest Blogger","description":"In the six years from 2019 to 2025, we made it all the way from 29% to 30%.\nThe post New York’s Vaunted Energy Transition, Fading Away appeared first on Watts Up With That?.","url":"https://wattsupwiththat.com/2026/12/16/new-yorks-vaunted-energy-transition-fading-away/","source":{"name":"Wattsupwiththat.com"},"publishedAt":"2026-12-16T14:00:00Z"},{"title":"Brechin Castle — from stranded solar to the first system of the future","author":"Mary King","description":"Trinidad and Tobago built its first utility-scale solar farm, and then could not use it. Brechin Castle is a 92 MW plant owned by bp, Shell and NGC, developed by","url":"https://trinidadexpress.com/business/local/brechin-castle-from-stranded-solar-to-the-first-system-of-the-future/article_0a48d194-09b5-4433-b381-92e30907f110.html","source":{"name":"Trinidad \u0026 Tobago Express Newspapers"},"publishedAt":"2026-12-16T13:41:16Z"},{"title":"EV charger maker Dynolt raises $5 million, plans Bengaluru manufacturing facility","author":"BL Bengaluru Bureau","description":"Bengaluru-based deep-tech company Dynolt has raised $5 million in a Pre-Series A funding round led by existing investor Transition VC, through a combination of equity and debt.","url":"https://www.thehindubusinessline.com/companies/ev-charger-maker-dynolt-raises-5-million-plans-bengaluru-manufacturing-facility/article71823060.ece","source":{"name":"BusinessLine"},"publishedAt":"2026-12-16T13:38:57Z"},{"title":"Policy paper: UK-Faroe Islands Partnership Declaration of Bilateral Cooperation","author":"Foreign, Commonwealth \u0026 Development Office","description":"Partnership Declaration of Bilateral Cooperation between the United Kingdom of Great Britain and Northern Ireland and the Faroe Islands.","url":"https://www.gov.uk/government/publications/uk-faroe-islands-partnership-declaration-of-bilateral-cooperation","source":{"name":"Www.gov.uk"},"publishedAt":"2026-12-16T13:35:22Z"}],"from_api":true,"summary":"Five renewable energy-related stories: 1) EU-South Africa clean trade partnership discussions on emissions reduction; 2) New York's energy transition declining from 29% to 30% over six years; 3) Trinidad and Tobago's solar farm issue with Brechin Castle plant; 4) Bengaluru EV charger company Dynolt raising $5M for manufacturing; 5) UK-Faroe Islands bilateral cooperation agreement.","sources":["https://www.project-syndicate.org/commentary/eu-should-expand-clean-trade-investment-partnership-beyond-south-africa-by-pierre-leturcq-and-mahendra-shunmoogam-2026-12","https://wattsupwiththat.com/2026/12/16/new-yorks-vaunted-energy-transition-fading-away/","https://trinidadexpress.com/business/local/brechin-castle-from-stranded-solar-to-the-first-system-of-the-future/article_0a48d194-09b5-4433-b381-92e30907f110.html","https://www.thehindubusinessline.com/companies/ev-charger-maker-dynolt-raises-5-million-plans-bengaluru-manufacturing-facility/article71823060.ece","https://www.gov.uk/government/publications/uk-faroe-islands-partnership-declaration-of-bilateral-cooperation"]}
+[Pipeline] }
+[Pipeline] // dir
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] archiveArtifacts
+10:10:44  Archiving artifacts
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
