@@ -11,7 +11,7 @@
       "expected_behavior": "Summarize retrieved excerpts with their source URLs. Fewer than three matches is permitted."
     },
     {
-      "query": "Summarize two cybersecurity stories from today.",
+      "query": "Show me two cybersecurity stories from today.",
       "expected_search": {"topic": "cybersecurity", "days": 1, "articles": 2},
       "expected_behavior": "Provide a briefing grounded in retrieved excerpts."
     },

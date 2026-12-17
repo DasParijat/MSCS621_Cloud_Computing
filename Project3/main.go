@@ -35,12 +35,17 @@ func runApp(args []string) error {
 	batch := fs.String("batch", "", "JSON file containing searches with topic, days, articles, and optional country")
 	naturalQuery := fs.String("query", "", "natural language news request")
 	naturalQueries := fs.String("queries", "", "JSON file containing natural language requests")
+	verifyResults := fs.String("verify-results", "", "validate saved JSONL results without contacting services")
+	acceptance := fs.String("acceptance", "testdata/natural-language-acceptance.json", "expected search parameters for result validation")
 	apiTimeout := fs.Duration("api-timeout", 15*time.Second, "timeout for NewsAPI requests")
 	dbTimeout := fs.Duration("db-timeout", 10*time.Second, "timeout for database cache operations")
 	legacyTimeout := fs.Duration("mongo-timeout", 10*time.Second, "deprecated alias for db-timeout")
 
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	if *verifyResults != "" {
+		return verifyResultsFile(*naturalQueries, *verifyResults, *acceptance)
 	}
 
 	if val := strings.TrimSpace(os.Getenv("NEWSAPI_TIMEOUT")); val != "" {

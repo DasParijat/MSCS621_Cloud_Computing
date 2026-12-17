@@ -14,7 +14,7 @@ pipeline {
                     powershell '''
                         $ErrorActionPreference = 'Stop'
                         & ./scripts/wait-news-job-test.ps1
-                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml', 'live-tool-versions.txt', 'model-identity.txt')) {
+                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml', 'live-tool-versions.txt', 'model-identity.txt', 'results.jsonl', 'acceptance.json', 'result-verification.txt')) {
                             $artifactPath = Join-Path $env:WORKSPACE $artifactName
                             if (Test-Path -LiteralPath $artifactPath) { Remove-Item -LiteralPath $artifactPath }
                         }
@@ -103,6 +103,7 @@ pipeline {
                         }
 
                         Copy-Item testdata/natural-language-queries.json "$env:WORKSPACE/queries.json"
+                        Copy-Item testdata/natural-language-acceptance.json "$env:WORKSPACE/acceptance.json"
                         $configMap = kubectl --context kind-project3 -n project3 create configmap news-inputs --from-file=queries.json=testdata/natural-language-queries.json --dry-run=client -o yaml
                         if ($LASTEXITCODE -ne 0) { throw 'Input ConfigMap generation failed' }
                         $configMap | kubectl --context kind-project3 apply -f -
@@ -121,8 +122,10 @@ pipeline {
                         }
                         finally {
                             $ErrorActionPreference = 'Continue'
-                            kubectl --context kind-project3 -n project3 logs job/news-query 2>&1 | Tee-Object "$env:WORKSPACE/news-job-log.txt"
+                            $jobLogs = kubectl --context kind-project3 -n project3 logs job/news-query 2>&1
                             $logExit = $LASTEXITCODE
+                            $jobLogs | Tee-Object "$env:WORKSPACE/news-job-log.txt"
+                            $jobLogs | Set-Content "$env:WORKSPACE/results.jsonl" -Encoding UTF8
                             kubectl --context kind-project3 -n project3 describe job news-query 2>&1 | Out-File "$env:WORKSPACE/news-job-status.txt"
                             $statusExit = $LASTEXITCODE
                             $ErrorActionPreference = 'Stop'
@@ -132,10 +135,22 @@ pipeline {
                 }
             }
         }
+        stage('Assert live results') {
+            when {
+                expression { params.RUN_KUBERNETES_SMOKE }
+            }
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+                    docker run --rm --network none --mount "type=bind,source=$env:WORKSPACE,target=/evidence,readonly" "project3-news:build-$env:BUILD_NUMBER" -queries /evidence/queries.json -verify-results /evidence/results.jsonl -acceptance /evidence/acceptance.json 2>&1 | Tee-Object "$env:WORKSPACE/result-verification.txt"
+                    if ($LASTEXITCODE -ne 0) { throw 'Live result assertions failed' }
+                '''
+            }
+        }
     }
     post {
         always {
-            archiveArtifacts artifacts: '*.txt,queries.json,news-job-rendered.yaml', allowEmptyArchive: true
+            archiveArtifacts artifacts: '*.txt,queries.json,acceptance.json,results.jsonl,news-job-rendered.yaml', allowEmptyArchive: true
         }
     }
 }
