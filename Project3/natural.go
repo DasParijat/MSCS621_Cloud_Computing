@@ -6,6 +6,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -51,7 +52,7 @@ func readNaturalInput(query, path string) ([]string, error) {
 	return queries, nil
 }
 
-func runNaturalCLI(fs *flag.FlagSet, query, path, cache, output string, defaults newsapi.Request) error {
+func runNaturalCLI(fs *flag.FlagSet, query, path, cache, output string, defaults newsapi.Request, pretty bool) error {
 	var conflicts []string
 	var inputFlags int
 	fs.Visit(func(f *flag.Flag) {
@@ -84,11 +85,32 @@ func runNaturalCLI(fs *flag.FlagSet, query, path, cache, output string, defaults
 				failures = append(failures, err)
 			}
 		}
-		if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+		if err := writeNaturalResult(os.Stdout, result, pretty); err != nil {
 			failures = append(failures, err)
 		}
 	}
 	return errors.Join(failures...)
+}
+
+func writeNaturalResult(w io.Writer, result naturalResult, pretty bool) error {
+	if !pretty {
+		return json.NewEncoder(w).Encode(result)
+	}
+	var text strings.Builder
+	fmt.Fprintf(&text, "\n%s\n%s\n", result.Query, strings.Repeat("=", 60))
+	if result.Error != "" {
+		fmt.Fprintf(&text, "\nRequest needs attention: %s\n", result.Error)
+	}
+	if result.Summary != "" {
+		fmt.Fprintf(&text, "\nSummary\n-------\n%s\n", result.Summary)
+	}
+	if result.Search.Topic != "" {
+		fmt.Fprintf(&text, "\nArticles: %s | Past %d day(s)\n", result.Search.Topic, result.Search.Days)
+		printArticles(&text, result.Articles, result.Search.Articles, result.FromAPI)
+	}
+	fmt.Fprintln(&text)
+	_, err := io.WriteString(w, text.String())
+	return err
 }
 
 func processNatural(ctx context.Context, queries []string, client *modelClient, defaults newsapi.Request, cache string) <-chan naturalResult {

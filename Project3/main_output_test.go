@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -10,6 +11,27 @@ import (
 
 	"go-mongo-docker/newsapi"
 )
+
+func TestNaturalTerminalOutputPreservesArticlesAndErrors(t *testing.T) {
+	result := naturalResult{ID: "request_001", Query: "Find cloud news.", Search: searchParameters{Topic: "cloud", Days: 2, Articles: 3}, Articles: []newsapi.Article{{Title: "Retrieved title", URL: "https://example.com/story"}}, Summary: "An excerpt summary.", Error: "summary warning"}
+	var output bytes.Buffer
+	if err := writeNaturalResult(&output, result, true); err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{result.Query, result.Summary, result.Error, "Retrieved title", "https://example.com/story", "1 of 3"} {
+		if !strings.Contains(output.String(), want) {
+			t.Errorf("terminal output omitted %q", want)
+		}
+	}
+	output.Reset()
+	if err := writeNaturalResult(&output, result, false); err != nil {
+		t.Fatal(err)
+	}
+	var decoded naturalResult
+	if err := json.Unmarshal(output.Bytes(), &decoded); err != nil || decoded.ID != result.ID || decoded.Error != result.Error {
+		t.Fatalf("default JSON output changed: %s, %v", output.String(), err)
+	}
+}
 
 func TestPrintArticlesIncludesAvailableFieldsAndShortage(t *testing.T) {
 	published := time.Date(2026, time.September, 29, 12, 30, 0, 0, time.UTC)

@@ -34,6 +34,7 @@ func runApp(args []string) error {
 	cacheDir := fs.String("cache", ".newsapi-cache", "folder for cached queries")
 	batch := fs.String("batch", "", "JSON file containing searches with topic, days, articles, and optional country")
 	naturalQuery := fs.String("query", "", "natural language news request")
+	pretty := fs.Bool("pretty", false, "show natural language results as readable terminal text")
 	naturalQueries := fs.String("queries", "", "JSON file containing natural language requests")
 	verifyResults := fs.String("verify-results", "", "validate saved JSONL results without contacting services")
 	acceptance := fs.String("acceptance", "testdata/natural-language-acceptance.json", "expected search parameters for result validation")
@@ -106,7 +107,7 @@ func runApp(args []string) error {
 		}
 	})
 	if naturalInput {
-		return runNaturalCLI(fs, *naturalQuery, *naturalQueries, *cacheDir, *outputDir, request)
+		return runNaturalCLI(fs, *naturalQuery, *naturalQueries, *cacheDir, *outputDir, request, *pretty)
 	}
 	if *batch != "" {
 		var err error
