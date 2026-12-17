@@ -4,8 +4,35 @@ pipeline {
         timestamps()
         disableConcurrentBuilds()
     }
+    parameters {
+        booleanParam(name: 'RUN_KUBERNETES_SMOKE', defaultValue: false, description: 'Run live Ollama and NewsAPI checks in kind after mock tests pass')
+    }
     stages {
+        stage('Baseline tests') {
+            steps {
+                dir('Project3') {
+                    powershell '''
+                        $ErrorActionPreference = 'Stop'
+                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml')) {
+                            $artifactPath = Join-Path $env:WORKSPACE $artifactName
+                            if (Test-Path -LiteralPath $artifactPath) { Remove-Item -LiteralPath $artifactPath }
+                        }
+                        git rev-parse HEAD | Tee-Object "$env:WORKSPACE/revision.txt"
+                        if ($LASTEXITCODE -ne 0) { throw 'Source revision lookup failed' }
+                        docker build -f dockerfile --target build -t project3-tests .
+                        if ($LASTEXITCODE -ne 0) { throw 'Test image build failed' }
+                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/tests.txt"
+                        if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
+                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test -race ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/race.txt"
+                        if ($LASTEXITCODE -ne 0) { throw 'Race tests failed' }
+                    '''
+                }
+            }
+        }
         stage('Check deployment access') {
+            when {
+                expression { params.RUN_KUBERNETES_SMOKE }
+            }
             steps {
                 powershell '''
                     $ErrorActionPreference = 'Stop'
@@ -24,19 +51,63 @@ pipeline {
                 '''
             }
         }
-        stage('Baseline tests') {
+        stage('Kubernetes smoke test (live Ollama and NewsAPI)') {
+            when {
+                expression { params.RUN_KUBERNETES_SMOKE }
+            }
+            options {
+                timeout(time: 20, unit: 'MINUTES')
+            }
             steps {
                 dir('Project3') {
                     powershell '''
                         $ErrorActionPreference = 'Stop'
-                        git rev-parse HEAD | Tee-Object "$env:WORKSPACE/revision.txt"
-                        if ($LASTEXITCODE -ne 0) { throw 'Source revision lookup failed' }
-                        docker build -f dockerfile --target build -t project3-tests .
-                        if ($LASTEXITCODE -ne 0) { throw 'Test image build failed' }
-                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/tests.txt"
-                        if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
-                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test -race ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/race.txt"
-                        if ($LASTEXITCODE -ne 0) { throw 'Race tests failed' }
+                        $imageTag = "project3-news:build-$env:BUILD_NUMBER"
+                        $manifestPath = "$env:WORKSPACE/news-job-rendered.yaml"
+
+                        kubectl --context kind-project3 -n project3 rollout status deployment/ollama --timeout=120s
+                        if ($LASTEXITCODE -ne 0) { throw 'Ollama is not ready' }
+                        kubectl --context kind-project3 -n project3 exec deployment/ollama -- ollama show qwen3:4b
+                        if ($LASTEXITCODE -ne 0) { throw 'Ollama model is unavailable' }
+
+                        docker build -f dockerfile -t $imageTag .
+                        if ($LASTEXITCODE -ne 0) { throw 'Application image build failed' }
+                        kind load docker-image $imageTag --name project3
+                        if ($LASTEXITCODE -ne 0) { throw 'Application image load failed' }
+
+                        $existingJob = kubectl --context kind-project3 -n project3 get job news-query --ignore-not-found -o json
+                        if ($LASTEXITCODE -ne 0) { throw 'Existing Job lookup failed' }
+                        if ($existingJob) {
+                            $jobState = $existingJob | ConvertFrom-Json
+                            if (-not ($jobState.status.conditions | Where-Object { $_.type -in @('Complete', 'Failed') -and $_.status -eq 'True' })) {
+                                throw 'Existing news-query Job is unfinished, wait for it before running the smoke test'
+                            }
+                        }
+
+                        Copy-Item testdata/natural-language-queries.json "$env:WORKSPACE/queries.json"
+                        $configMap = kubectl --context kind-project3 -n project3 create configmap news-inputs --from-file=queries.json=testdata/natural-language-queries.json --dry-run=client -o yaml
+                        if ($LASTEXITCODE -ne 0) { throw 'Input ConfigMap generation failed' }
+                        $configMap | kubectl --context kind-project3 apply -f -
+                        if ($LASTEXITCODE -ne 0) { throw 'Input ConfigMap apply failed' }
+
+                        (Get-Content k8s/news-job.yaml -Raw).Replace('project3-news:dev', $imageTag) | Set-Content $manifestPath -Encoding UTF8
+                        kubectl --context kind-project3 -n project3 delete job news-query --ignore-not-found --wait=true
+                        if ($LASTEXITCODE -ne 0) { throw 'Previous Job removal failed' }
+                        try {
+                            kubectl --context kind-project3 apply -f $manifestPath
+                            if ($LASTEXITCODE -ne 0) { throw 'News Job apply failed' }
+                            kubectl --context kind-project3 -n project3 wait --for=condition=complete job/news-query --timeout=900s
+                            if ($LASTEXITCODE -ne 0) { throw 'News Job failed or did not complete in time, inspect news-job-log.txt and news-job-status.txt' }
+                        }
+                        finally {
+                            $ErrorActionPreference = 'Continue'
+                            kubectl --context kind-project3 -n project3 logs job/news-query 2>&1 | Tee-Object "$env:WORKSPACE/news-job-log.txt"
+                            $logExit = $LASTEXITCODE
+                            kubectl --context kind-project3 -n project3 describe job news-query 2>&1 | Out-File "$env:WORKSPACE/news-job-status.txt"
+                            $statusExit = $LASTEXITCODE
+                            $ErrorActionPreference = 'Stop'
+                            if ($logExit -ne 0 -or $statusExit -ne 0) { throw 'Could not collect all live Job diagnostics' }
+                        }
                     '''
                 }
             }
@@ -44,7 +115,7 @@ pipeline {
     }
     post {
         always {
-            archiveArtifacts artifacts: '*.txt', allowEmptyArchive: true
+            archiveArtifacts artifacts: '*.txt,queries.json,news-job-rendered.yaml', allowEmptyArchive: true
         }
     }
 }
