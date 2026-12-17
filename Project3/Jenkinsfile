@@ -13,17 +13,25 @@ pipeline {
                 dir('Project3') {
                     powershell '''
                         $ErrorActionPreference = 'Stop'
-                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml')) {
+                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml', 'live-tool-versions.txt', 'model-identity.txt')) {
                             $artifactPath = Join-Path $env:WORKSPACE $artifactName
                             if (Test-Path -LiteralPath $artifactPath) { Remove-Item -LiteralPath $artifactPath }
                         }
                         git rev-parse HEAD | Tee-Object "$env:WORKSPACE/revision.txt"
                         if ($LASTEXITCODE -ne 0) { throw 'Source revision lookup failed' }
+                        git --version | Tee-Object "$env:WORKSPACE/tool-versions.txt"
+                        if ($LASTEXITCODE -ne 0) { throw 'Git version lookup failed' }
+                        java --version | Tee-Object "$env:WORKSPACE/tool-versions.txt" -Append
+                        if ($LASTEXITCODE -ne 0) { throw 'Java version lookup failed' }
+                        docker version | Tee-Object "$env:WORKSPACE/tool-versions.txt" -Append
+                        if ($LASTEXITCODE -ne 0) { throw 'Docker version lookup failed' }
                         docker build -f dockerfile --target build -t project3-tests .
                         if ($LASTEXITCODE -ne 0) { throw 'Test image build failed' }
-                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/tests.txt"
+                        docker run --rm project3-tests go version | Tee-Object "$env:WORKSPACE/tool-versions.txt" -Append
+                        if ($LASTEXITCODE -ne 0) { throw 'Go version lookup failed' }
+                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test -v ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/tests.txt"
                         if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
-                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test -race ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/race.txt"
+                        docker run --rm -e DATABASE_PATH= -e MONGO_URI= project3-tests go test -race -v ./... -count=1 2>&1 | Tee-Object "$env:WORKSPACE/race.txt"
                         if ($LASTEXITCODE -ne 0) { throw 'Race tests failed' }
                     '''
                 }
@@ -48,6 +56,11 @@ pipeline {
 
                     kubectl --context kind-project3 -n project3 get secret newsapi-secret
                     if ($LASTEXITCODE -ne 0) { throw 'Secret lookup failed' }
+
+                    kind version | Tee-Object "$env:WORKSPACE/live-tool-versions.txt"
+                    if ($LASTEXITCODE -ne 0) { throw 'Kind version lookup failed' }
+                    kubectl --context kind-project3 version -o json | Tee-Object "$env:WORKSPACE/live-tool-versions.txt" -Append
+                    if ($LASTEXITCODE -ne 0) { throw 'Kubernetes version lookup failed' }
                 '''
             }
         }
@@ -67,6 +80,10 @@ pipeline {
 
                         kubectl --context kind-project3 -n project3 rollout status deployment/ollama --timeout=120s
                         if ($LASTEXITCODE -ne 0) { throw 'Ollama is not ready' }
+                        kubectl --context kind-project3 -n project3 exec deployment/ollama -- ollama --version | Tee-Object "$env:WORKSPACE/live-tool-versions.txt" -Append
+                        if ($LASTEXITCODE -ne 0) { throw 'Ollama version lookup failed' }
+                        kubectl --context kind-project3 -n project3 exec deployment/ollama -- ollama list | Tee-Object "$env:WORKSPACE/model-identity.txt"
+                        if ($LASTEXITCODE -ne 0) { throw 'Model identity lookup failed' }
                         kubectl --context kind-project3 -n project3 exec deployment/ollama -- ollama show qwen3:4b
                         if ($LASTEXITCODE -ne 0) { throw 'Ollama model is unavailable' }
 
