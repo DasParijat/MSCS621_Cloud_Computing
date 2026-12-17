@@ -5,6 +5,25 @@ pipeline {
         disableConcurrentBuilds()
     }
     stages {
+        stage('Check deployment access') {
+            steps {
+                powershell '''
+                    $ErrorActionPreference = 'Stop'
+
+                    whoami
+                    if ($LASTEXITCODE -ne 0) { throw 'Account lookup failed' }
+
+                    docker info --format '{{.OSType}}'
+                    if ($LASTEXITCODE -ne 0) { throw 'Docker access failed' }
+
+                    kubectl --context kind-project3 get nodes
+                    if ($LASTEXITCODE -ne 0) { throw 'Cluster access failed' }
+
+                    kubectl --context kind-project3 -n project3 get secret newsapi-secret
+                    if ($LASTEXITCODE -ne 0) { throw 'Secret lookup failed' }
+                '''
+            }
+        }
         stage('Baseline tests') {
             steps {
                 dir('Project3') {
