@@ -207,6 +207,36 @@ docker run --rm --env-file .env -e OLLAMA_BASE_URL=http://host.docker.internal:1
 
 This preserves article files under `Project3/output/request_001`. The application checks the cache first and only fetches from NewsAPI when needed. These direct commands use Windows Ollama, while Kubernetes uses the separate in-cluster endpoint `http://ollama:11434`.
 
+## Model network isolation in Kubernetes
+
+`k8s/ollama.yaml` includes a deny-all egress NetworkPolicy for pods labeled `network-role: model-runtime`. This blocks outbound connections, including DNS, while allowing responses to incoming inference requests. The news application retains its NewsAPI access. The policy requires a network plugin that enforces Kubernetes NetworkPolicy. Verify enforcement on your installed cluster rather than assuming support from its name or version. Other policies that allow egress for these pods can override the restriction because Kubernetes combines allowed traffic across policies.
+
+From `Project3`, prepare the model volume and download the model with the inference deployment stopped. Create the `project3` namespace first if it does not exist:
+
+```powershell
+kubectl --context kind-project3 create namespace project3 --dry-run=client -o yaml | kubectl --context kind-project3 apply -f -
+kubectl --context kind-project3 apply -f k8s/ollama.yaml
+kubectl --context kind-project3 -n project3 scale deployment/ollama --replicas=0
+kubectl --context kind-project3 -n project3 wait --for=delete pod -l app=ollama --timeout=120s
+kubectl --context kind-project3 -n project3 delete job ollama-download --ignore-not-found --wait=true
+kubectl --context kind-project3 apply -f k8s/ollama-download.yaml
+kubectl --context kind-project3 -n project3 wait --for=condition=complete job/ollama-download --timeout=1800s
+kubectl --context kind-project3 -n project3 logs job/ollama-download
+```
+
+Stop if any command fails. The download Job has internet access and serves only on its own loopback interface. It writes `qwen3:4b` to the shared model volume without removing the inference policy. Keep inference stopped until the download completes, then remove the download Job and start inference:
+
+```powershell
+kubectl --context kind-project3 -n project3 delete job ollama-download --wait=true
+kubectl --context kind-project3 -n project3 scale deployment/ollama --replicas=1
+kubectl --context kind-project3 -n project3 rollout status deployment/ollama --timeout=120s
+./scripts/check-model-isolation.ps1
+```
+
+The check runs temporary control and isolated probe pods on the same node as Ollama. The control must reach two public HTTPS addresses and the local Ollama API. The isolated probe must fail to reach those same public addresses. It uses IP literals to avoid mistaking DNS failures for blocked internet connections. Probe TLS certificate verification is disabled only for these connectivity checks, which send no credentials. Failed checks stop the Jenkins smoke test before news queries run. Jenkins archives the output in `model-isolation.txt`. These checks sample enforcement, while the policy blocks all outbound destinations and ports. If they fail, configure a policy-enforcing network plugin and rerun before using inference.
+
+Direct Docker commands elsewhere in this README do not apply this Kubernetes policy. Use the Kubernetes deployment for isolated inference.
+
 ## 7) Useful commands
 ```powershell
 docker ps --filter ancestor=project3-news:dev

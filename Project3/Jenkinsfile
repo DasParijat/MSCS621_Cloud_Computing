@@ -14,7 +14,7 @@ pipeline {
                     powershell '''
                         $ErrorActionPreference = 'Stop'
                         & ./scripts/wait-news-job-test.ps1
-                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml', 'live-tool-versions.txt', 'model-identity.txt', 'results.jsonl', 'acceptance.json', 'result-verification.txt')) {
+                        foreach ($artifactName in @('news-job-log.txt', 'news-job-status.txt', 'queries.json', 'news-job-rendered.yaml', 'live-tool-versions.txt', 'model-identity.txt', 'results.jsonl', 'acceptance.json', 'result-verification.txt', 'model-isolation.txt')) {
                             $artifactPath = Join-Path $env:WORKSPACE $artifactName
                             if (Test-Path -LiteralPath $artifactPath) { Remove-Item -LiteralPath $artifactPath }
                         }
@@ -79,8 +79,12 @@ pipeline {
                         $imageTag = "project3-news:build-$env:BUILD_NUMBER"
                         $manifestPath = "$env:WORKSPACE/news-job-rendered.yaml"
 
+                        kubectl --context kind-project3 apply -f k8s/ollama.yaml
+                        if ($LASTEXITCODE -ne 0) { throw 'Isolated Ollama deployment apply failed' }
+
                         kubectl --context kind-project3 -n project3 rollout status deployment/ollama --timeout=120s
                         if ($LASTEXITCODE -ne 0) { throw 'Ollama is not ready' }
+                        & ./scripts/check-model-isolation.ps1 | Tee-Object "$env:WORKSPACE/model-isolation.txt"
                         kubectl --context kind-project3 -n project3 exec deployment/ollama -- ollama --version | Tee-Object "$env:WORKSPACE/live-tool-versions.txt" -Append
                         if ($LASTEXITCODE -ne 0) { throw 'Ollama version lookup failed' }
                         kubectl --context kind-project3 -n project3 exec deployment/ollama -- ollama list | Tee-Object "$env:WORKSPACE/model-identity.txt"

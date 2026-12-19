@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ollama-download
+  namespace: project3
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app: ollama-download
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: download
+          image: ollama/ollama:latest
+          command: [/bin/sh, -ec]
+          args:
+            - |
+              ollama serve &
+              server=$!
+              trap 'kill "$server"' EXIT
+              attempt=0
+              until ollama list > /dev/null 2>&1
+              do
+                attempt=$((attempt + 1))
+                test "$attempt" -lt 30
+                sleep 1
+              done
+              ollama pull qwen3:4b
+          env:
+            - name: OLLAMA_HOST
+              value: '127.0.0.1:11434'
+          volumeMounts:
+            - name: models
+              mountPath: /root/.ollama
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: ollama-models
