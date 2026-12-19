@@ -2,13 +2,11 @@ package main
 
 import (
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"log"
 	"os"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -25,14 +23,8 @@ func runApp(args []string) error {
 	fs := flag.NewFlagSet("newsapp", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 
-	query := fs.String("q", "", "search keyword/topic (legacy alias)")
-	topic := fs.String("topic", "technology", "topic or keyword to search")
-	country := fs.String("country", "us", "country code for headlines when topic is empty")
-	days := fs.Int("days", 1, "number of days to look back, including today")
-	articles := fs.Int("articles", 1, "number of articles to request")
 	outputDir := fs.String("output", "", "folder to save article JSON documents")
 	cacheDir := fs.String("cache", ".newsapi-cache", "folder for cached queries")
-	batch := fs.String("batch", "", "JSON file containing searches with topic, days, articles, and optional country")
 	naturalQuery := fs.String("query", "", "natural language news request")
 	pretty := fs.Bool("pretty", false, "show natural language results as readable terminal text")
 	naturalQueries := fs.String("queries", "", "JSON file containing natural language requests")
@@ -79,68 +71,13 @@ func runApp(args []string) error {
 		dbTimeout = &d
 	}
 
-	if *query != "" && *topic == "technology" {
-		*topic = *query
-	}
-	if *days < 1 {
-		return fmt.Errorf("days must be at least 1")
-	}
-	if *articles < 1 {
-		return fmt.Errorf("articles must be at least 1")
-	}
-
 	request := newsapi.Request{
 		APIKey:    strings.TrimSpace(os.Getenv("NEWSAPI_API_KEY")),
-		Topic:     *topic,
-		Country:   *country,
-		Days:      *days,
-		Limit:     *articles,
 		Timeout:   *apiTimeout,
 		DBTimeout: *dbTimeout,
 	}
 
-	requests := []newsapi.Request{request}
-	naturalInput := false
-	fs.Visit(func(f *flag.Flag) {
-		if f.Name == "query" || f.Name == "queries" {
-			naturalInput = true
-		}
-	})
-	if naturalInput {
-		return runNaturalCLI(fs, *naturalQuery, *naturalQueries, *cacheDir, *outputDir, request, *pretty)
-	}
-	if *batch != "" {
-		var err error
-		requests, err = readBatch(*batch, request)
-		if err != nil {
-			return err
-		}
-	}
-	results, failures := newsapi.ProcessRequestsWithSource(requests, func(req newsapi.Request) ([]newsapi.Article, bool, error) {
-		return fetchArticles(*cacheDir, req)
-	})
-	var errs []error
-	for result := range results {
-		if *batch != "" {
-			fmt.Printf("\nSearch %d: %s\n", result.Index+1, result.Request.Topic)
-		}
-		printArticles(os.Stdout, result.Articles, result.Request.Limit, result.FromAPI)
-		if *outputDir != "" {
-			dir := *outputDir
-			if *batch != "" {
-				dir = filepath.Join(dir, fmt.Sprintf("search_%03d", result.Index+1))
-			}
-			if err := newsapi.SaveArticles(dir, result.Articles); err != nil {
-				errs = append(errs, fmt.Errorf("save search %d: %w", result.Index+1, err))
-			} else {
-				fmt.Printf("\nSaved article documents to %s\n", dir)
-			}
-		}
-	}
-	for err := range failures {
-		errs = append(errs, err)
-	}
-	return errors.Join(errs...)
+	return runNaturalCLI(fs, *naturalQuery, *naturalQueries, *cacheDir, *outputDir, request, *pretty)
 }
 
 func readBatch(path string, defaults newsapi.Request) ([]newsapi.Request, error) {

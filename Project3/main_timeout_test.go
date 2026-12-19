@@ -21,6 +21,7 @@ func TestDatabaseTimeoutConfiguration(t *testing.T) {
 		{"legacy environment", []string{"-mongo-timeout", "2s"}, "", "4s", 4 * time.Second},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			configureSemanticCLI(t)
 			t.Setenv("DB_TIMEOUT", tc.current)
 			t.Setenv("MONGO_TIMEOUT", tc.legacy)
 			old := fetchArticles
@@ -31,7 +32,7 @@ func TestDatabaseTimeoutConfiguration(t *testing.T) {
 				}
 				return nil, false, nil
 			}
-			if err := runApp(tc.args); err != nil {
+			if err := runApp(append([]string{"-query", "news"}, tc.args...)); err != nil {
 				t.Fatal(err)
 			}
 		})

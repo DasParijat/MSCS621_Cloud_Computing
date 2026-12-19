@@ -8,19 +8,13 @@ The project was developed for MSCS 621N Cloud Computing at Marist University in 
 
 ## Search for news articles
 
-After setup, run these PowerShell commands from `Project3`. Change `$query` to your request:
+After setup, run this command from `Project3`, replacing the quoted text with your request:
 
 ```powershell
-$query = 'Find three cybersecurity articles from the past seven days.'
-$arguments = ConvertTo-Json -InputObject @('-pretty', '-query', $query) -Compress
-$manifest = (Get-Content k8s/news-job.yaml -Raw).Replace("args: ['-queries', '/inputs/queries.json']", "args: $arguments")
-kubectl --context kind-project3 -n project3 delete job news-query --ignore-not-found --wait=true
-$manifest | kubectl --context kind-project3 apply -f -
-kubectl --context kind-project3 -n project3 wait --for=condition=complete job/news-query --timeout=900s
-kubectl --context kind-project3 -n project3 logs job/news-query
+powershell -ExecutionPolicy Bypass -File ./scripts/search-news.ps1 "Find three cybersecurity articles from the past seven days."
 ```
 
-The output includes a summary, article descriptions, and source URLs. Requests support topics, 1 to 30 days, and 1 to 100 articles. Fewer matches or no matches are possible. Wait for an existing search to finish before starting another with these commands. If a Job fails or times out, inspect its logs using the last command.
+The command starts a Kubernetes search, waits for completion, and prints its output, including any Job failure logs. Results include a summary, article descriptions, and source URLs. Requests support topics, 1 to 30 days, and 1 to 100 articles. Fewer matches or no matches are possible. Wait for an existing search to finish before starting another.
 
 ## Set up the project
 
@@ -81,6 +75,6 @@ Continue only when the isolation check passes. Its control pod must reach the pu
 kubectl --context kind-project3 -n project3 create configmap news-inputs --from-file=queries.json=testdata/natural-language-queries.json --dry-run=client -o yaml | kubectl --context kind-project3 apply -f -
 ```
 
-Setup is complete. Use the search commands above. The model and SQLite cache persist in Kubernetes volumes.
+Setup is complete. Use the search command above. The model and SQLite cache persist in Kubernetes volumes.
 
 For Jenkins, configure a Pipeline from SCM using this repository, branch `main`, and script path `Project3/Jenkinsfile`. Its Windows agent needs PowerShell, Git, Java, Docker, kind, and kubectl, with access to the same Docker engine and `kind-project3` context. Run with `RUN_KUBERNETES_SMOKE` enabled to execute unit tests, race tests, isolation checks, and live news queries. Jenkins archives the test output and results.

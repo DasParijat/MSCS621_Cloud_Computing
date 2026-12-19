@@ -5,3 +5,6 @@
 5. (GPT-6.1 Sol) Implement live result validation to the smoke test in Jenkins, via a new result validations go file and test.
 6. (GPT-6.1 Sol) When running command to retrieve articles via a sematnic query, prettyfy the results for human readability.
 7. (GPT-6.1 Sol) Update the README by replacing old Project1 related information with information in regards to the current project setup.
+8. (GPT-6.1 Sol) Ensure the ollama model is isolated from the internet in ollama.yaml
+9. (GPT-6.1 Sol) Update README to have relevant description to Project 3, list the command(s) to semanticaly search for news articles, and have a setup guide for the project. 
+10. (GPT-6.1 Sol) Enforce natural language input only, by making a single command that only takes in the semantic query. 

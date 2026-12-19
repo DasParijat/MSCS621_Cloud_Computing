@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -13,9 +14,10 @@ import (
 )
 
 func TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate(t *testing.T) {
+	configureSemanticCLI(t)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "searches.json")
-	if err := os.WriteFile(path, []byte(`[{"topic":"alpha","days":1,"articles":1},{"topic":"beta","days":2,"articles":2}]`), 0600); err != nil {
+	if err := os.WriteFile(path, []byte(`["alpha","beta"]`), 0600); err != nil {
 		t.Fatal(err)
 	}
 	old := fetchArticles
@@ -32,14 +34,14 @@ func TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate(t *testing.T) {
 				time.Sleep(time.Millisecond)
 			}
 		}
-		return []newsapi.Article{{Title: req.Topic}}, true, nil
+		return []newsapi.Article{{Title: req.Topic, URL: "https://example.com/" + req.Topic}}, true, nil
 	}
 	out := filepath.Join(dir, "output")
-	if err := runApp([]string{"-batch", path, "-output", out}); err != nil {
+	if err := runApp([]string{"-queries", path, "-output", out}); err != nil {
 		t.Fatal(err)
 	}
 	for i, topic := range []string{"alpha", "beta"} {
-		data, err := os.ReadFile(filepath.Join(out, fmt.Sprintf("search_%03d", i+1), "articles.json"))
+		data, err := os.ReadFile(filepath.Join(out, fmt.Sprintf("request_%03d", i+1), "articles.json"))
 		if err != nil || !strings.Contains(string(data), topic) {
 			t.Fatalf("output %s: %s, %v", topic, data, err)
 		}
@@ -93,6 +95,13 @@ func TestCLIRejectsInvalidInputBeforeFetching(t *testing.T) {
 	}
 
 	for _, args := range [][]string{
+		nil,
+		{"-pretty"},
+		{"-q", "cloud"},
+		{"-country", "us"},
+		{"-batch", "searches.example.json"},
+		{"-topic", "cloud computing", "-days", "2", "-articles", "3"},
+		{"-query", "cloud", "-articles", "3"},
 		{"-topic", "cloud computing", "-days", "0", "-articles", "1"},
 		{"-topic", "cloud computing", "-days", "1", "-articles", "0"},
 		{"-topic", "cloud computing", "-days", "invalid", "-articles", "1"},
@@ -108,6 +117,7 @@ func TestCLIRejectsInvalidInputBeforeFetching(t *testing.T) {
 }
 
 func TestCLIValidInputReachesFetcher(t *testing.T) {
+	configureSemanticCLI(t)
 	old := fetchArticles
 	defer func() { fetchArticles = old }()
 	var got newsapi.Request
@@ -116,7 +126,7 @@ func TestCLIValidInputReachesFetcher(t *testing.T) {
 		return nil, false, nil
 	}
 
-	if err := runApp([]string{"-topic", "cloud computing", "-days", "2", "-articles", "3"}); err != nil {
+	if err := runApp([]string{"-query", "Find three cloud computing articles from the past two days."}); err != nil {
 		t.Fatalf("runApp returned error for valid input: %v", err)
 	}
 	if got.Topic != "cloud computing" || got.Days != 2 || got.Limit != 3 {
@@ -125,9 +135,10 @@ func TestCLIValidInputReachesFetcher(t *testing.T) {
 }
 
 func TestBatchReportsFailureAndPreservesSuccessfulOutput(t *testing.T) {
+	configureSemanticCLI(t)
 	dir := t.TempDir()
 	path := filepath.Join(dir, "input.json")
-	if err := os.WriteFile(path, []byte(`[{"topic":"ok","days":1,"articles":1},{"topic":"bad","days":1,"articles":1}]`), 0600); err != nil {
+	if err := os.WriteFile(path, []byte(`["ok","bad"]`), 0600); err != nil {
 		t.Fatal(err)
 	}
 	old := fetchArticles
@@ -136,13 +147,42 @@ func TestBatchReportsFailureAndPreservesSuccessfulOutput(t *testing.T) {
 		if req.Topic == "bad" {
 			return nil, false, fmt.Errorf("unavailable")
 		}
-		return []newsapi.Article{{Title: "ok"}}, false, nil
+		return []newsapi.Article{{Title: "ok", URL: "https://example.com/ok"}}, false, nil
 	}
-	err := runApp([]string{"-batch", path, "-output", dir})
-	if err == nil || !strings.Contains(err.Error(), `request 2 ("bad")`) {
+	err := runApp([]string{"-queries", path, "-output", dir})
+	if err == nil || !strings.Contains(err.Error(), `request_002`) {
 		t.Fatalf("missing request identity: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "search_001", "articles.json")); err != nil {
+	if _, err := os.Stat(filepath.Join(dir, "request_001", "articles.json")); err != nil {
 		t.Fatal(err)
 	}
+}
+
+func configureSemanticCLI(t *testing.T) {
+	t.Helper()
+	client := testModel(t, func(w http.ResponseWriter, r *http.Request) {
+		var body struct {
+			Messages []struct {
+				Content string `json:"content"`
+			} `json:"messages"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Error(err)
+			return
+		}
+		if strings.Contains(body.Messages[0].Content, "Extract search") {
+			query := body.Messages[1].Content
+			search := searchParameters{Topic: query, Days: 1, Articles: 1}
+			if strings.Contains(query, "cloud computing") {
+				search = searchParameters{Topic: "cloud computing", Days: 2, Articles: 3}
+			}
+			data, _ := json.Marshal(search)
+			modelReply(w, string(data))
+			return
+		}
+		modelReply(w, `{"summary":"Fixture summary.","source_ids":["article_001"]}`)
+	})
+	t.Setenv("OLLAMA_BASE_URL", client.baseURL)
+	t.Setenv("OLLAMA_TIMEOUT", "10s")
+	t.Setenv("LLM_CONCURRENCY", "2")
 }
