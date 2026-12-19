@@ -1,0 +1,29 @@
+{
+  "timezone": "UTC",
+  "today": "one UTC calendar day",
+  "this_week": "Monday through today, inclusive",
+  "days_range": [1, 30],
+  "articles_range": [1, 100],
+  "cases": [
+    {
+      "query": "Find three cloud computing articles from the past two days.",
+      "expected_search": {"topic": "cloud computing", "days": 2, "articles": 3},
+      "expected_behavior": "Summarize retrieved excerpts with their source URLs. Fewer than three matches is permitted."
+    },
+    {
+      "query": "Show me two cybersecurity stories from today.",
+      "expected_search": {"topic": "cybersecurity", "days": 1, "articles": 2},
+      "expected_behavior": "Provide a briefing grounded in retrieved excerpts."
+    },
+    {
+      "query": "Compare the themes in five renewable energy stories from the past seven days.",
+      "expected_search": {"topic": "renewable energy", "days": 7, "articles": 5},
+      "expected_behavior": "Compare only themes supported by retrieved excerpts and cite their URLs."
+    },
+    {
+      "query": "What are the top five renewable energy stories this week?",
+      "expected_behavior": "Ask which ranking is intended because factual popularity rankings are unsupported."
+    }
+  ],
+  "live_results": "Not yet run"
+}

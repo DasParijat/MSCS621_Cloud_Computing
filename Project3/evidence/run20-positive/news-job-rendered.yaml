@@ -1,0 +1,68 @@
+﻿apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: news-data
+  namespace: project3
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: news-query
+  namespace: project3
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  template:
+    metadata:
+      labels:
+        app: news-query
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: news
+          image: project3-news:build-20
+          imagePullPolicy: Never
+          args: ['-queries', '/inputs/queries.json']
+          env:
+            - name: NEWSAPI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: newsapi-secret
+                  key: NEWSAPI_API_KEY
+            - name: DATABASE_PATH
+              value: /data/news.db
+            - name: MONGO_URI
+              value: ''
+            - name: OLLAMA_BASE_URL
+              value: http://ollama:11434
+            - name: OLLAMA_MODEL
+              value: qwen3:4b
+            - name: OLLAMA_TIMEOUT
+              value: 600s
+            - name: LLM_CONCURRENCY
+              value: '2'
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: '1'
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: inputs
+              mountPath: /inputs
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: news-data
+        - name: inputs
+          configMap:
+            name: news-inputs
