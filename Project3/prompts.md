@@ -8,3 +8,4 @@
 8. (GPT-6.1 Sol) Ensure the ollama model is isolated from the internet in ollama.yaml
 9. (GPT-6.1 Sol) Update README to have relevant description to Project 3, list the command(s) to semanticaly search for news articles, and have a setup guide for the project. 
 10. (GPT-6.1 Sol) Enforce natural language input only, by making a single command that only takes in the semantic query. 
+11. (GPT-6.1 Sol) Generate a basic report that covers architecture, how to run the program, and it's deployment. Ensure to reference in IEEE format and write it in ~500 words.
