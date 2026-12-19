@@ -33,6 +33,7 @@ then
     echo 'Ollama remains reachable from application pods'
 fi
 '@
+$probe = $probe.Replace("`r", '')
 
 foreach ($mode in @('control', 'blocked')) {
     $name = 'model-network-' + $mode + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8)
