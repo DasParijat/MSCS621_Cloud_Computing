@@ -1,0 +1,285 @@
+=== RUN   TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate
+
+Search 2: beta
+Fetched 1 of 2 requested article(s)
+Results: News API
+Only 1 of 2 requested article(s) were available.
+
+1. beta
+
+Saved article documents to /tmp/TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate1353415121/001/output/search_002
+
+Search 1: alpha
+Fetched 1 of 1 requested article(s)
+Results: News API
+
+1. alpha
+
+Saved article documents to /tmp/TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate1353415121/001/output/search_001
+--- PASS: TestBatchCLIOverlapsSearchesAndKeepsOutputsSeparate (0.00s)
+=== RUN   TestBatchRejectsInvalidInputBeforeFetching
+--- PASS: TestBatchRejectsInvalidInputBeforeFetching (0.00s)
+=== RUN   TestInvalidBatchFixture
+--- PASS: TestInvalidBatchFixture (0.00s)
+=== RUN   TestCLIRejectsInvalidInputBeforeFetching
+--- PASS: TestCLIRejectsInvalidInputBeforeFetching (0.00s)
+=== RUN   TestCLIValidInputReachesFetcher
+Fetched 0 of 3 requested article(s)
+Results: cache
+Only 0 of 3 requested article(s) were available.
+No articles returned for this query.
+--- PASS: TestCLIValidInputReachesFetcher (0.00s)
+=== RUN   TestBatchReportsFailureAndPreservesSuccessfulOutput
+
+Search 1: ok
+Fetched 1 of 1 requested article(s)
+Results: cache
+
+1. ok
+
+Saved article documents to /tmp/TestBatchReportsFailureAndPreservesSuccessfulOutput2625169084/001/search_001
+--- PASS: TestBatchReportsFailureAndPreservesSuccessfulOutput (0.00s)
+=== RUN   TestNaturalTerminalOutputPreservesArticlesAndErrors
+--- PASS: TestNaturalTerminalOutputPreservesArticlesAndErrors (0.00s)
+=== RUN   TestPrintArticlesIncludesAvailableFieldsAndShortage
+--- PASS: TestPrintArticlesIncludesAvailableFieldsAndShortage (0.00s)
+=== RUN   TestPrintArticlesGoldenOutput
+=== RUN   TestPrintArticlesGoldenOutput/cache-hit.txt
+=== RUN   TestPrintArticlesGoldenOutput/cache-miss.txt
+--- PASS: TestPrintArticlesGoldenOutput (0.00s)
+    --- PASS: TestPrintArticlesGoldenOutput/cache-hit.txt (0.00s)
+    --- PASS: TestPrintArticlesGoldenOutput/cache-miss.txt (0.00s)
+=== RUN   TestDatabaseTimeoutConfiguration
+=== RUN   TestDatabaseTimeoutConfiguration/default
+Fetched 0 of 1 requested article(s)
+Results: cache
+Only 0 of 1 requested article(s) were available.
+No articles returned for this query.
+=== RUN   TestDatabaseTimeoutConfiguration/legacy_flag
+Fetched 0 of 1 requested article(s)
+Results: cache
+Only 0 of 1 requested article(s) were available.
+No articles returned for this query.
+=== RUN   TestDatabaseTimeoutConfiguration/new_flag_wins
+Fetched 0 of 1 requested article(s)
+Results: cache
+Only 0 of 1 requested article(s) were available.
+No articles returned for this query.
+=== RUN   TestDatabaseTimeoutConfiguration/new_environment_wins
+Fetched 0 of 1 requested article(s)
+Results: cache
+Only 0 of 1 requested article(s) were available.
+No articles returned for this query.
+=== RUN   TestDatabaseTimeoutConfiguration/legacy_environment
+Fetched 0 of 1 requested article(s)
+Results: cache
+Only 0 of 1 requested article(s) were available.
+No articles returned for this query.
+--- PASS: TestDatabaseTimeoutConfiguration (0.00s)
+    --- PASS: TestDatabaseTimeoutConfiguration/default (0.00s)
+    --- PASS: TestDatabaseTimeoutConfiguration/legacy_flag (0.00s)
+    --- PASS: TestDatabaseTimeoutConfiguration/new_flag_wins (0.00s)
+    --- PASS: TestDatabaseTimeoutConfiguration/new_environment_wins (0.00s)
+    --- PASS: TestDatabaseTimeoutConfiguration/legacy_environment (0.00s)
+=== RUN   TestNaturalInput
+--- PASS: TestNaturalInput (0.00s)
+=== RUN   TestExplicitSearchConstraints
+--- PASS: TestExplicitSearchConstraints (0.01s)
+=== RUN   TestExtractionRejectsContradictionsBeforeFetching
+--- PASS: TestExtractionRejectsContradictionsBeforeFetching (0.00s)
+=== RUN   TestExtractionValidation
+=== RUN   TestExtractionValidation/{"topic":"cloud_computing","days":2,"articles":3,"clarification":""}
+=== RUN   TestExtractionValidation/{"topic":"","days":2,"articles":3}
+=== RUN   TestExtractionValidation/{"topic":"x","days":0,"articles":3}
+=== RUN   TestExtractionValidation/{"topic":"x","days":31,"articles":3}
+=== RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":101}
+=== RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":0}
+=== RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":[]}
+=== RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":1,"extra":true}
+=== RUN   TestExtractionValidation/not_json
+=== RUN   TestExtractionValidation/{"topic":"x","days":1,"articles":1}_{}
+=== RUN   TestExtractionValidation/{"clarification":"Which_ranking?"}
+--- PASS: TestExtractionValidation (0.01s)
+    --- PASS: TestExtractionValidation/{"topic":"cloud_computing","days":2,"articles":3,"clarification":""} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"","days":2,"articles":3} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":0,"articles":3} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":31,"articles":3} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":101} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":0} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":[]} (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":1,"extra":true} (0.00s)
+    --- PASS: TestExtractionValidation/not_json (0.00s)
+    --- PASS: TestExtractionValidation/{"topic":"x","days":1,"articles":1}_{} (0.00s)
+    --- PASS: TestExtractionValidation/{"clarification":"Which_ranking?"} (0.00s)
+=== RUN   TestModelTransportFailures
+=== RUN   TestModelTransportFailures/unavailable
+=== RUN   TestModelTransportFailures/rate_limit
+=== RUN   TestModelTransportFailures/invalid_envelope
+=== RUN   TestModelTransportFailures/oversize
+=== RUN   TestModelTransportFailures/canceled
+--- PASS: TestModelTransportFailures (0.02s)
+    --- PASS: TestModelTransportFailures/unavailable (0.00s)
+    --- PASS: TestModelTransportFailures/rate_limit (0.00s)
+    --- PASS: TestModelTransportFailures/invalid_envelope (0.00s)
+    --- PASS: TestModelTransportFailures/oversize (0.02s)
+    --- PASS: TestModelTransportFailures/canceled (0.00s)
+=== RUN   TestNaturalWorkersOverlapAndRetainFailures
+--- PASS: TestNaturalWorkersOverlapAndRetainFailures (0.00s)
+=== RUN   TestSummaryGrounding
+--- PASS: TestSummaryGrounding (0.00s)
+=== RUN   TestModelDeadlineAndConfiguration
+=== RUN   TestModelDeadlineAndConfiguration/OLLAMA_BASE_URL
+=== RUN   TestModelDeadlineAndConfiguration/OLLAMA_TIMEOUT
+=== RUN   TestModelDeadlineAndConfiguration/LLM_CONCURRENCY
+--- PASS: TestModelDeadlineAndConfiguration (0.02s)
+    --- PASS: TestModelDeadlineAndConfiguration/OLLAMA_BASE_URL (0.00s)
+    --- PASS: TestModelDeadlineAndConfiguration/OLLAMA_TIMEOUT (0.00s)
+    --- PASS: TestModelDeadlineAndConfiguration/LLM_CONCURRENCY (0.00s)
+=== RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures
+=== RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/success
+=== RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/empty
+=== RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/rate_limit
+=== RUN   TestNaturalPipelineUsesSQLiteAndHandlesFailures/summary_failure
+--- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures (0.07s)
+    --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/success (0.02s)
+    --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/empty (0.02s)
+    --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/rate_limit (0.01s)
+    --- PASS: TestNaturalPipelineUsesSQLiteAndHandlesFailures/summary_failure (0.02s)
+=== RUN   TestNaturalCLIFailureReturnsErrorAndSavesSuccessfulRequests
+{"id":"request_002","query":"bad","search":{"topic":"","days":0,"articles":0,"clarification":""},"articles":null,"from_api":false,"sources":null,"error":"Ollama returned HTTP 404"}
+{"id":"request_001","query":"ok","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":null,"from_api":false,"sources":null}
+{"id":"request_003","query":"ok again","search":{"topic":"cloud computing","days":2,"articles":3,"clarification":""},"articles":null,"from_api":false,"sources":null}
+--- PASS: TestNaturalCLIFailureReturnsErrorAndSavesSuccessfulRequests (0.00s)
+=== RUN   TestLiveResultAssertions
+=== RUN   TestLiveResultAssertions/missing
+=== RUN   TestLiveResultAssertions/duplicate
+=== RUN   TestLiveResultAssertions/unknown_ID
+=== RUN   TestLiveResultAssertions/wrong_query
+=== RUN   TestLiveResultAssertions/wrong_topic
+=== RUN   TestLiveResultAssertions/wrong_count
+=== RUN   TestLiveResultAssertions/invalid_days
+=== RUN   TestLiveResultAssertions/request_error
+=== RUN   TestLiveResultAssertions/clarification
+=== RUN   TestLiveResultAssertions/too_many_articles
+=== RUN   TestLiveResultAssertions/invented_source
+=== RUN   TestLiveResultAssertions/duplicate_source
+=== RUN   TestLiveResultAssertions/invalid_URL
+=== RUN   TestLiveResultAssertions/missing_summary
+=== RUN   TestLiveResultAssertions/missing_sources
+=== RUN   TestLiveResultAssertions/empty_result_summary
+--- PASS: TestLiveResultAssertions (0.00s)
+    --- PASS: TestLiveResultAssertions/missing (0.00s)
+    --- PASS: TestLiveResultAssertions/duplicate (0.00s)
+    --- PASS: TestLiveResultAssertions/unknown_ID (0.00s)
+    --- PASS: TestLiveResultAssertions/wrong_query (0.00s)
+    --- PASS: TestLiveResultAssertions/wrong_topic (0.00s)
+    --- PASS: TestLiveResultAssertions/wrong_count (0.00s)
+    --- PASS: TestLiveResultAssertions/invalid_days (0.00s)
+    --- PASS: TestLiveResultAssertions/request_error (0.00s)
+    --- PASS: TestLiveResultAssertions/clarification (0.00s)
+    --- PASS: TestLiveResultAssertions/too_many_articles (0.00s)
+    --- PASS: TestLiveResultAssertions/invented_source (0.00s)
+    --- PASS: TestLiveResultAssertions/duplicate_source (0.00s)
+    --- PASS: TestLiveResultAssertions/invalid_URL (0.00s)
+    --- PASS: TestLiveResultAssertions/missing_summary (0.00s)
+    --- PASS: TestLiveResultAssertions/missing_sources (0.00s)
+    --- PASS: TestLiveResultAssertions/empty_result_summary (0.00s)
+=== RUN   TestVerifyResultsCLIRequiresNoServices
+Verified 2 request results: IDs, queries, expected searches, ranges, article counts, and source membership passed. Summary accuracy, relevance, and comparison quality require review.
+--- PASS: TestVerifyResultsCLIRequiresNoServices (0.00s)
+=== RUN   TestCLIRejectsInvalidDays
+--- PASS: TestCLIRejectsInvalidDays (36.90s)
+PASS
+ok  	go-mongo-docker	38.064s
+?   	go-mongo-docker/metrics/harness	[no test files]
+?   	go-mongo-docker/models	[no test files]
+=== RUN   TestCacheMissFixture
+--- PASS: TestCacheMissFixture (0.00s)
+=== RUN   TestCacheHitFixture
+--- PASS: TestCacheHitFixture (0.00s)
+=== RUN   TestIndependentCacheMissesOverlap
+--- PASS: TestIndependentCacheMissesOverlap (0.00s)
+=== RUN   TestConcurrentLimitsRemainIndependent
+=== RUN   TestConcurrentLimitsRemainIndependent/[5_20]
+=== RUN   TestConcurrentLimitsRemainIndependent/[20_5]
+--- PASS: TestConcurrentLimitsRemainIndependent (0.00s)
+    --- PASS: TestConcurrentLimitsRemainIndependent/[5_20] (0.00s)
+    --- PASS: TestConcurrentLimitsRemainIndependent/[20_5] (0.00s)
+=== RUN   TestShortAndEmptySearchesAreCachedAndRefreshed
+=== RUN   TestShortAndEmptySearchesAreCachedAndRefreshed/0
+=== RUN   TestShortAndEmptySearchesAreCachedAndRefreshed/3
+--- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed (0.00s)
+    --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed/0 (0.00s)
+    --- PASS: TestShortAndEmptySearchesAreCachedAndRefreshed/3 (0.00s)
+=== RUN   TestFailedFetchCanBeRetried
+--- PASS: TestFailedFetchCanBeRetried (0.00s)
+=== RUN   TestCacheDateWindowIncludesTodayAndPreviousDay
+=== RUN   TestCacheDateWindowIncludesTodayAndPreviousDay/days_1
+=== RUN   TestCacheDateWindowIncludesTodayAndPreviousDay/days_2
+--- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay (0.00s)
+    --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay/days_1 (0.00s)
+    --- PASS: TestCacheDateWindowIncludesTodayAndPreviousDay/days_2 (0.00s)
+=== RUN   TestMergeArticlesDeduplicatesByURLAndContent
+--- PASS: TestMergeArticlesDeduplicatesByURLAndContent (0.00s)
+=== RUN   TestFetchCachedArticlesDeduplicatesAndAppliesResultLimit
+--- PASS: TestFetchCachedArticlesDeduplicatesAndAppliesResultLimit (0.00s)
+=== RUN   TestExpandedLimitFetchesAdditionalPages
+--- PASS: TestExpandedLimitFetchesAdditionalPages (0.01s)
+=== RUN   TestRepeatedUpstreamPageStopsWithError
+--- PASS: TestRepeatedUpstreamPageStopsWithError (0.00s)
+=== RUN   TestSQLitePersistenceIsolationAndRollback
+--- PASS: TestSQLitePersistenceIsolationAndRollback (0.03s)
+=== RUN   TestSQLiteBusyDeadlineAndSchemaVersion
+--- PASS: TestSQLiteBusyDeadlineAndSchemaVersion (0.15s)
+=== RUN   TestSQLiteContentKeyTimestampNormalization
+--- PASS: TestSQLiteContentKeyTimestampNormalization (0.00s)
+=== RUN   TestSQLiteProcesses
+PASS
+PASS
+PASS
+PASS
+PASS
+PASS
+--- PASS: TestSQLiteProcesses (1.11s)
+=== RUN   TestLegacyMongoConfiguration
+--- PASS: TestLegacyMongoConfiguration (0.00s)
+=== RUN   TestLoadEnvFileReadsValues
+--- PASS: TestLoadEnvFileReadsValues (0.00s)
+=== RUN   TestFetchArticlesRequiresAPIKey
+--- PASS: TestFetchArticlesRequiresAPIKey (0.00s)
+=== RUN   TestFetchArticlesParsesResponseAndOptionalFields
+--- PASS: TestFetchArticlesParsesResponseAndOptionalFields (0.00s)
+=== RUN   TestFetchArticlesReportsAPIAndDecodeErrors
+=== RUN   TestFetchArticlesReportsAPIAndDecodeErrors/API_error_response
+=== RUN   TestFetchArticlesReportsAPIAndDecodeErrors/HTTP_error_without_API_message
+=== RUN   TestFetchArticlesReportsAPIAndDecodeErrors/malformed_JSON
+=== RUN   TestFetchArticlesReportsAPIAndDecodeErrors/unexpected_API_status
+--- PASS: TestFetchArticlesReportsAPIAndDecodeErrors (0.00s)
+    --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/API_error_response (0.00s)
+    --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/HTTP_error_without_API_message (0.00s)
+    --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/malformed_JSON (0.00s)
+    --- PASS: TestFetchArticlesReportsAPIAndDecodeErrors/unexpected_API_status (0.00s)
+=== RUN   TestSaveArticlesWritesJSONFiles
+--- PASS: TestSaveArticlesWritesJSONFiles (0.00s)
+=== RUN   TestFetchCachedArticlesCoalescesConcurrentMisses
+--- PASS: TestFetchCachedArticlesCoalescesConcurrentMisses (0.00s)
+=== RUN   TestFetchCachedArticlesReportsAPIThenCache
+--- PASS: TestFetchCachedArticlesReportsAPIThenCache (0.00s)
+=== RUN   TestFetchCachedArticlesKeepsDifferentDateWindowsSeparate
+--- PASS: TestFetchCachedArticlesKeepsDifferentDateWindowsSeparate (0.00s)
+=== RUN   TestProcessCachedRequestsAcceptsBatchRequests
+--- PASS: TestProcessCachedRequestsAcceptsBatchRequests (0.00s)
+=== RUN   TestProcessRequestsReturnsResultsAndErrors
+--- PASS: TestProcessRequestsReturnsResultsAndErrors (0.00s)
+=== RUN   TestConcurrentRequestsFixture
+--- PASS: TestConcurrentRequestsFixture (0.00s)
+=== RUN   TestNormalizeRequestTimeoutsAppliesDefaults
+--- PASS: TestNormalizeRequestTimeoutsAppliesDefaults (0.00s)
+=== RUN   TestFormatTimeoutErrorIsUserFriendly
+--- PASS: TestFormatTimeoutErrorIsUserFriendly (0.00s)
+PASS
+ok  	go-mongo-docker/newsapi	2.333s
+=== RUN   TestSQLiteBackedApplicationFlow
+--- PASS: TestSQLiteBackedApplicationFlow (0.08s)
+PASS
+ok  	go-mongo-docker/tests	1.094s

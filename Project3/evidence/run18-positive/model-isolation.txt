@@ -1,0 +1,10 @@
+pod/model-network-control-63079b9e created
+1.1.1.1:443 connected=true mode=control
+1.0.0.1:443 connected=true mode=control
+{"models":[{"name":"qwen3:4b","model":"qwen3:4b","modified_at":"2026-12-16T13:25:28.92637906Z","size":2497293931,"digest":"359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7","details":{"parent_model":"","format":"gguf","family":"qwen3","families":["qwen3"],"parameter_size":"4.0B","quantization_level":"Q4_K_M","context_length":262144,"embedding_length":2560,"runner":"ggml"},"capabilities":["completion","tools","thinking"]}]}Ollama remains reachable from application pods
+pod "model-network-control-63079b9e" deleted from project3 namespace
+pod/model-network-blocked-ee140d6c created
+1.1.1.1:443 connected=false mode=blocked
+1.0.0.1:443 connected=false mode=blocked
+pod "model-network-blocked-ee140d6c" deleted from project3 namespace
+Model outbound isolation checks passed.
