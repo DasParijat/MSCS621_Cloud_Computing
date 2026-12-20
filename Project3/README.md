@@ -1,4 +1,4 @@
-﻿# Semantic Search NewsAPI - Project 3
+# Semantic Search NewsAPI - Project 3
 
 ## Project description
 
@@ -46,7 +46,13 @@ docker build -f dockerfile -t project3-news:dev .
 kind load docker-image project3-news:dev --name project3
 ```
 
-4. Apply the isolated model deployment, then stop it while downloading the model into its persistent volume:
+4. Set up the local model, `qwen3:4b`. With Ollama installed and running, pull the model using:
+
+```powershell
+ollama pull qwen3:4b
+```
+
+For this Kubernetes deployment, `k8s/ollama-download.yaml` runs that pull command automatically inside the cluster and saves the weights to its persistent volume. A standalone Ollama download stays on the host and does not populate the Kubernetes volume. Apply the isolated model deployment, then stop it while the download Job prepares the model:
 
 ```powershell
 kubectl --context kind-project3 apply -f k8s/ollama.yaml
